@@ -1,13 +1,13 @@
 import {CloseoutCheck} from './CloseoutCheck';
 import {useId,useState,type ReactNode} from 'react';
-import type {AppPort} from '../app/port';
+import type {CloseoutPort} from './closeout-port';
 import {Button,TextField} from '../ui/primitives';
 import {Icon} from '../ui/Icon';
 import {regionalDateTime} from '../domain/region';
 import {amountInput,financeMoney,inputMinor,type FinanceData} from './model';
 import {eligibleCloseout,isPayment,payableMinor,choiceErrors,type CloseoutRow,type CloseoutChoice,type CloseoutAdjustment} from './closeout-model';
-export function CloseoutSelect({label,caption,value,onChange,disabled,error,children,port}:{caption?:string;label:string;value:string;onChange:(value:string)=>void;disabled?:boolean;error?:string;children:ReactNode;port:AppPort}){const id=useId();return <div className="finance-field"><label htmlFor={id}>{caption||label}</label><span className="finance-select"><select id={id} name={label} aria-label={label} value={value} disabled={disabled} aria-invalid={error?true:undefined} aria-describedby={error?id+'-error':undefined} onChange={e=>onChange(e.target.value)}>{children}</select><Icon name="chevron" port={port}/></span>{error&&<p className="ag-field-error" id={id+'-error'}>{error}</p>}</div>}
-export function CloseoutPayments({rows,choices,data,account,disabled,showErrors,port,onChoose,onUpdate}:{rows:CloseoutRow[];choices:Record<string,CloseoutChoice>;data:FinanceData;account:string;disabled:boolean;showErrors:boolean;port:AppPort;onChoose:(row:CloseoutRow,mode:CloseoutChoice['mode'])=>void;onUpdate:(row:CloseoutRow,patch:Partial<CloseoutChoice>)=>void}){
+export function CloseoutSelect({label,caption,value,onChange,disabled,error,children,port}:{caption?:string;label:string;value:string;onChange:(value:string)=>void;disabled?:boolean;error?:string;children:ReactNode;port:CloseoutPort}){const id=useId();return <div className="finance-field"><label htmlFor={id}>{caption||label}</label><span className="finance-select"><select id={id} name={label} aria-label={label} value={value} disabled={disabled} aria-invalid={error?true:undefined} aria-describedby={error?id+'-error':undefined} onChange={e=>onChange(e.target.value)}>{children}</select><Icon name="chevron" port={port}/></span>{error&&<p className="ag-field-error" id={id+'-error'}>{error}</p>}</div>}
+export function CloseoutPayments({rows,choices,data,account,disabled,showErrors,port,onChoose,onUpdate}:{rows:CloseoutRow[];choices:Record<string,CloseoutChoice>;data:FinanceData;account:string;disabled:boolean;showErrors:boolean;port:CloseoutPort;onChoose:(row:CloseoutRow,mode:CloseoutChoice['mode'])=>void;onUpdate:(row:CloseoutRow,patch:Partial<CloseoutChoice>)=>void}){
  const [editing,setEditing]=useState<Record<string,boolean>>({});
  const money=(n:string|bigint)=>financeMoney(String(n),port.business());
  const methods=data.methods.map(m=><option key={m.id} value={m.id}>{m.name}{m.cash?' · '+data.accounts.find(a=>a.id===m.account_id)?.name:''}</option>);

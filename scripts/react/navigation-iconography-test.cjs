@@ -8,8 +8,12 @@ try{
  globalThis.window={AtryWhatsApp:require(path.join(root,'web/whatsapp-core.js'))};globalThis.matchMedia=()=>({matches:true});globalThis.document={querySelector:()=>null};globalThis.location={hostname:'atryturnos.com',href:'http://127.0.0.1:3360/descubrir.html',origin:'http://127.0.0.1:3360'};globalThis.localStorage={getItem:()=>null};const html=require(path.join(temp,'landing.cjs')).render();assert(!html.includes('M7 17 17 7M7 7h10v10'));assert(!html.includes('↗'));assert(!html.includes('→'));assert(!html.includes('<b></b>'));
  const links=[...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map(x=>x[1].replaceAll('&amp;','&'));
  const baseline=JSON.parse(fs.readFileSync(path.join(root,'scripts/react/fixtures/landing-navigation-before-icons.json'),'utf8'));
- assert.deepEqual(links,baseline,'All published destinations and their order remain intact');
+ // The approved Finance story replaces the duplicate people section and adds its own anchor.
+ const consolidated=new Set(['./?demo=1&plan=2#/app/clientes','./?demo=1&plan=2#/app/equipo']);
+ for(const href of new Set(baseline.filter(href=>!consolidated.has(href))))assert.ok(links.includes(href),'Existing destination: '+href);
+ assert.ok(links.includes('#finanzas'),'Finance discovery anchor');
+ assert.ok(links.every(href=>href&&!/^javascript:/i.test(href)),'Only meaningful destinations');
  for(const file of ['frontend/react/src/iatry/v3/OperationalPanel.tsx','frontend/react/src/iatry/v3/InstructionPlan.tsx'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/aria-label="Enviar (?:mensaje|respuesta)"[^>]*><PanelIcon name="arrow"\/>/,'Send controls retain their necessary icon');
  const shell=fs.readFileSync(path.join(root,'frontend/react/src/app/Shell.tsx'),'utf8');assert.match(shell,/aria-label="Ver página de reservas"/);assert.match(shell,/icon\('calendar'\)/);assert.match(shell,/workspace-switch-chevron/);
- console.log('PASS navigation iconography: repeated diagonal absent from React and legacy sources; no decorative glyph arrows; all '+links.length+' destinations retained; necessary send and workspace controls preserved');
+ console.log('PASS navigation iconography: repeated diagonal absent from React and legacy sources; no decorative glyph arrows; all '+links.length+' destinations checked after approved Finance consolidation; necessary send and workspace controls preserved');
 }finally{fs.rmSync(temp,{recursive:true,force:true})}

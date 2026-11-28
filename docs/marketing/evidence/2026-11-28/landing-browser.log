@@ -1,0 +1,9 @@
+(node:48113) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "passed": true,
+  "checks": [
+    "chromium: 320/375/390/430/768/1440 + landscape; UYU/USD full native flow, partial + transfer + catalog extra + expense, exact cash, pause/resume, back invalidates consent, explicit confirmation, new demo reset, focus return, no API or storage writes; touch, 200% text adjustment, reduced motion, computed text/action contrast >=4.5",
+    "webkit: 320/375/390/430/768/1440 + landscape; UYU/USD full native flow, partial + transfer + catalog extra + expense, exact cash, pause/resume, back invalidates consent, explicit confirmation, new demo reset, focus return, no API or storage writes; touch, 200% text adjustment, reduced motion, computed text/action contrast >=4.5"
+  ]
+}

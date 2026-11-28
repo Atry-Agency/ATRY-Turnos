@@ -1,0 +1,306 @@
+
+> atry-turnos@1.2.0 test:react
+> npm --prefix frontend/react test
+
+
+> test
+> node ../../scripts/react/unit.cjs
+
+TAP version 13
+# Subtest: Personal account transport rejects expired session responses and disallows business or external paths
+ok 1 - Personal account transport rejects expired session responses and disallows business or external paths
+  ---
+  duration_ms: 1.303792
+  type: 'test'
+  ...
+# Subtest: Personal writes serialize, preserve password payload and reject an unmounted response
+ok 2 - Personal writes serialize, preserve password payload and reject an unmounted response
+  ---
+  duration_ms: 8.1775
+  type: 'test'
+  ...
+# Subtest: local employee catalog accepts the actual public projection without changing scheduling rules
+ok 3 - local employee catalog accepts the actual public projection without changing scheduling rules
+  ---
+  duration_ms: 1.205208
+  type: 'test'
+  ...
+# Subtest: cloud employee catalog keeps protected reads and preserves private buffer metadata
+ok 4 - cloud employee catalog keeps protected reads and preserves private buffer metadata
+  ---
+  duration_ms: 0.185167
+  type: 'test'
+  ...
+# Subtest: ServiceCard escapes untrusted business text and preserves service actions
+ok 5 - ServiceCard escapes untrusted business text and preserves service actions
+  ---
+  duration_ms: 40.899375
+  type: 'test'
+  ...
+# Subtest: Hidden service preserves publish action and fallback description
+ok 6 - Hidden service preserves publish action and fallback description
+  ---
+  duration_ms: 0.64925
+  type: 'test'
+  ...
+# Subtest: Customer decoder preserves accents/contact and normalizes only omitted demo counts
+ok 7 - Customer decoder preserves accents/contact and normalizes only omitted demo counts
+  ---
+  duration_ms: 0.961583
+  type: 'test'
+  ...
+# Subtest: Scoped data transport rejects late reads, stale writes and unauthorized public-route injection
+ok 8 - Scoped data transport rejects late reads, stale writes and unauthorized public-route injection
+  ---
+  duration_ms: 0.988667
+  type: 'test'
+  ...
+# Subtest: Scoped write lock prevents duplicate creates, guards disposal and keeps payload intact
+ok 9 - Scoped write lock prevents duplicate creates, guards disposal and keeps payload intact
+  ---
+  duration_ms: 0.649459
+  type: 'test'
+  ...
+# Subtest: Expired subscription retains authorized reads and support but blocks operational writes
+ok 10 - Expired subscription retains authorized reads and support but blocks operational writes
+  ---
+  duration_ms: 0.907709
+  type: 'test'
+  ...
+# Subtest: Plan requests remain possible for expired business without granting operational writes
+ok 11 - Plan requests remain possible for expired business without granting operational writes
+  ---
+  duration_ms: 0.896292
+  type: 'test'
+  ...
+# Subtest: Read-only access permits only explicit closure operations, never status or contact changes
+ok 12 - Read-only access permits only explicit closure operations, never status or contact changes
+  ---
+  duration_ms: 0.371417
+  type: 'test'
+  ...
+# Subtest: Recent authentication retries the identical request once, after verification
+ok 13 - Recent authentication retries the identical request once, after verification
+  ---
+  duration_ms: 3.658709
+  type: 'test'
+  ...
+# Subtest: Cancelled verification preserves original failure and never resends mutation
+ok 14 - Cancelled verification preserves original failure and never resends mutation
+  ---
+  duration_ms: 0.349375
+  type: 'test'
+  ...
+# Subtest: Challenge rejects overlap and ignores stale completion after cancellation
+ok 15 - Challenge rejects overlap and ignores stale completion after cancellation
+  ---
+  duration_ms: 0.274416
+  type: 'test'
+  ...
+# Subtest: Administrative response is discarded when the session changes during a request
+ok 16 - Administrative response is discarded when the session changes during a request
+  ---
+  duration_ms: 0.36925
+  type: 'test'
+  ...
+# Subtest: Administrative facade rejects non-admin identities and out-of-scope routes before transport
+ok 17 - Administrative facade rejects non-admin identities and out-of-scope routes before transport
+  ---
+  duration_ms: 0.21025
+  type: 'test'
+  ...
+# Subtest: Photo reads share a scoped request and reject metadata for another business
+ok 18 - Photo reads share a scoped request and reject metadata for another business
+  ---
+  duration_ms: 0.817583
+  type: 'test'
+  ...
+# Subtest: Photo revisions and explicit deletion remain intact; late response cannot cross scopes
+ok 19 - Photo revisions and explicit deletion remain intact; late response cannot cross scopes
+  ---
+  duration_ms: 4.241458
+  type: 'test'
+  ...
+# Subtest: catalog shares pending reads, validates and publishes once
+ok 20 - catalog shares pending reads, validates and publishes once
+  ---
+  duration_ms: 1.070333
+  type: 'test'
+  ...
+# Subtest: both late catalog responses are rejected after session change
+ok 21 - both late catalog responses are rejected after session change
+  ---
+  duration_ms: 1.077084
+  type: 'test'
+  ...
+# Subtest: staff is denied before catalog transport
+ok 22 - staff is denied before catalog transport
+  ---
+  duration_ms: 0.228875
+  type: 'test'
+  ...
+# Subtest: concurrent mutations do not duplicate writes, server errors remain errors
+ok 23 - concurrent mutations do not duplicate writes, server errors remain errors
+  ---
+  duration_ms: 0.169167
+  type: 'test'
+  ...
+# Subtest: malformed catalogs fail closed; form serialization preserves price, buffers, deposits and professional IDs
+ok 24 - malformed catalogs fail closed; form serialization preserves price, buffers, deposits and professional IDs
+  ---
+  duration_ms: 1.09725
+  type: 'test'
+  ...
+# Subtest: disposed catalog never publishes even if the same account returns to the same business
+ok 25 - disposed catalog never publishes even if the same account returns to the same business
+  ---
+  duration_ms: 1.77825
+  type: 'test'
+  ...
+# Subtest: new session version and different business both reject an old mutation before transport
+ok 26 - new session version and different business both reject an old mutation before transport
+  ---
+  duration_ms: 0.170208
+  type: 'test'
+  ...
+# Subtest: Services repository reuses the cloud API contract, deduplicates catalog RPC and propagates permission denial
+ok 27 - Services repository reuses the cloud API contract, deduplicates catalog RPC and propagates permission denial
+  ---
+  duration_ms: 34.055125
+  type: 'test'
+  ...
+# Subtest: effect cleanup and replay rejects previous generation without poisoning the new catalog request
+ok 28 - effect cleanup and replay rejects previous generation without poisoning the new catalog request
+  ---
+  duration_ms: 0.983917
+  type: 'test'
+  ...
+# Subtest: Expired owner can inspect the catalog while mutations remain denied before transport
+ok 29 - Expired owner can inspect the catalog while mutations remain denied before transport
+  ---
+  duration_ms: 0.480708
+  type: 'test'
+  ...
+# Subtest: weekly presentation retains established split, overlapping break, staff and ordering behavior
+ok 30 - weekly presentation retains established split, overlapping break, staff and ordering behavior
+  ---
+  duration_ms: 1.9225
+  type: 'test'
+  ...
+# Subtest: weekly form preserves midnight close, six interval limit, ordering and rejects overlap before request
+ok 31 - weekly form preserves midnight close, six interval limit, ordering and rejects overlap before request
+  ---
+  duration_ms: 0.567209
+  type: 'test'
+  ...
+# Subtest: Subscription presentation preserves status, future access and inclusive final day
+ok 32 - Subscription presentation preserves status, future access and inclusive final day
+  ---
+  duration_ms: 19.630917
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174.52125
+PASS Datos permitidos; elimina contactos e identificadores
+PASS Series inválidas se descartan sin interrumpir la pantalla
+PASS Conteo y cancelación explicados; sin atribuciones
+PASS Plan sin estadísticas no recibe indicadores avanzados
+PASS No inventa cancelaciones con denominador inválido
+PASS Evolución de dos semanas completas: 7 a 14 (+100%)
+PASS Sin tendencia si faltan fechas, hay duplicados o día parcial
+PASS Memoria aislada, persistente, acotada y sin errores sin almacenamiento
+PASS Roles y acciones respetan alcance
+PASS Descartar versión de evidencia no oculta un resultado nuevo
+10 verificaciones IAtry V2 correctas
+PASS Texto ambiguo o destructivo nunca ejecuta; reconocimiento acotado con acentos
+PASS Rol y plan excluyen herramientas no autorizadas
+PASS Acceso vencido permite lectura y cancelación, no creaciones
+PASS Vista previa y token explícito; volver y cancelar no escriben
+PASS Ejecuciones duplicadas y confirmación repetida rechazadas
+PASS Un error 409 se informa sin éxito ni reintento automático
+PASS Resultado de red incierto bloquea reejecución y nunca anuncia éxito
+PASS Cambio de usuario, negocio, rol o sesión invalida la confirmación
+PASS Respuesta tardía de otro contexto se descarta
+PASS Backend conectado a Supabase no permite escrituras experimentales
+PASS No hay acceso al ejecutor desde preparación; bloqueo de rutas fuera del negocio
+PASS Las opciones de otro negocio no pueden inyectarse en un selector
+PASS Una respuesta con business_id ajeno se descarta
+PASS Cancelar una consulta pendiente descarta su respuesta sin bloquear una nueva tarea
+PASS Los valores aceptados por el servidor prevalecen sobre los solicitados
+PASS Los borradores ajenos a IAtry bloquean el inicio y la confirmación de escrituras
+PASS Respuesta vacía del servidor nunca se anuncia como éxito
+PASS Catálogo anidado de otro negocio rechazado también en ctx.api.read
+PASS Fallo de relectura tras guardar deja resultado incierto incluso con HTTP 401
+RESULT 19 grupos de seguridad correctos
+65 official icon hashes and generated catalogue verified
+PASS official icons: all semantic aliases, sector mappings, safe decorative SVGs, IAtry metadata and busy feedback; no external runtime
+{
+  "positiveCount": 135,
+  "negativeCount": 54,
+  "correct": 135,
+  "falsePositives": 0,
+  "clarifications": 4,
+  "levels": {
+    "high": 136,
+    "medium": 4,
+    "low": 49
+  },
+  "failures": [],
+  "validation": {
+    "positiveCount": 21,
+    "negativeCount": 20,
+    "correct": 21,
+    "falsePositives": 0,
+    "failures": []
+  },
+  "perturbations": {
+    "checked": 17,
+    "recovered": 17,
+    "deferred": 0,
+    "confusions": 0,
+    "negations": 135
+  }
+}
+PASS robust context: extensible metadata, protected literals, safe compounds, negative follow-ups, literal references/expiry, medium-confidence gate, copy with fresh re-read, user/business/session isolation; zero writes
+PASS owner guidance: 89 checks; UY/PA dates, questions versus writes, bounded client searches, role/plan-aware destinations, fresh summary reads; no transport or permission expansion
+PASS first-use guidance: 27 checks; bounded goal recognition, negatives, explicit scoped review marks, unresolved professional asks for clarification; no transport
+PASS UX corrections: 26 checks; UY/PA currency in both receipt consumers, legacy UY, exact USD guard, identity layout and status gates.
+PASS registration country: explicit preference > existing hint > exact IANA zone > UY; no language/offset guesses; unknown inputs rejected
+PASS field examples: 37 checks; meaningful hints, existing values and validations preserved, native control exceptions, explicit overrides and UY/PA examples. No requests.
+TEST identity administrative true
+PASS PostgreSQL conversational trial14 + exact once + readback
+Local RPC signatures [{"proname":"atry_admin_report_incident","hash":"9944bbc94d851337bbd68eb8e832ce01"},{"proname":"atry_admin_save_business","hash":"7a7543b67d5704b0c85dcb4e1df614de"},{"proname":"atry_admin_save_commercial","hash":"b5c298a1f247f68721845796f1dff450"},{"proname":"atry_admin_save_plan","hash":"c279307092218040589c222acc1c2a98"},{"proname":"atry_control_command","hash":"05388a7fe5f2de13c968c581e28da4ed"},{"proname":"atry_control_read","hash":"65fada27bfaded5122616ab6ac99c133"},{"proname":"atry_delete_business","hash":"0877697dd5086e82ccca4ac2d8b5281d"}]
+PASS admin chat PostgreSQL: 82 focused checks, 29 local writes; real current RPC/cloud adapter; no Supabase or mail delivery.
+PASS settings navigation: 9 role/plan combinations; existing capability guards, unique links, owner-only appearance/access, unchanged staff navigation
+PASS admin assistant: 43 identity, ambiguity, current source, permissions and confirmation checks; zero transport calls.
+PASS navigation iconography: repeated diagonal absent from React and legacy sources; no decorative glyph arrows; all 36 destinations checked after approved Finance consolidation; necessary send and workspace controls preserved
+PASS UX components: helper+error association, caller aria-invalid, error announcement, complete UY/PA form fields and decimal step, existing optional values disclosed; no transport
+PASS subscription notice: 3 plans; expired, future, suspended, server denial, changed identity/business/session and failed read never report success; single read refresh; local controls and incomplete legal pages excluded from production
+PASS public security: verified informational page, original brand, responsive/reduced motion, footer link, no drafts/proposals/contract acceptance/data requests; other legal documents absent
+PASS landing confirmation: exact position, three moments, bounded scroll progression, reduced motion, coded noninteractive receipt with official assets and attributed map, existing demo CTA, no operational requests/writes/scroll interception; client defaults to light
+PASS client calendar: confirmed gate, Uruguay midnight, UTC exports, privacy, escaping/folding, changes and cancellations
+PASS calendar presentation: Uruguay day/year/time, overnight, missing data, confirmed-only and no client IAtry
+PASS production confirmation: actual receipt data, permitted logo, private link isolation, status gates, no demo location/map or decoration, both themes
+PASS cinematic upward return: manual exit, forward flow, nested chat isolation, direct navigation, autoplay and bounds
+PASS phase one: 9 role-plan availability cases; 17 bounded local tools; approved connected role/plan boundary; side-effect routes denied; strict readback rejects stale/foreign/mismatched records; weekly dialogue; zero requests.
+PASS social: nine intents × ten variants; bounded typo recognition; no recent repeats; hour/context; mixed commands not intercepted; draft/clarification/review/token preserved; explicit correction still works; zero requests or writes
+PASS personality: contextual questions across services, clients, holidays and breaks; corrections preserve facts; stable varied voice; success/energy require verified results; no transport
+PASS contextual references and calendar periods: no fabricated names/IDs; proposal vs existing reference; repeated tomorrow; full days, week, inclusive dates; Uruguay UTC conversion; accepted/pending corrections; no network
+PASS language: bounded typo repair, synonyms, accents, short contextual answers, durations, percentage guard, ambiguity and retained corrections; no transport
+PASS Panama language: 26 regional variants; citations/social separation; ambiguous times; contextual affirmations; UY/PA day boundary; 18 role/plan/country combinations; unchanged 17/16 tools; zero requests/writes
+PASS continuity: independent entities, short action change, no data loss, proposed contradictions accepted/rejected, dates/hours/staff corrections, cross-domain isolation, linked vs unrelated compound steps, cancellation distinct from execution, production retargeting denied; zero transport
+PASS natural dialogue: service, correction, price, vacation, break, absence, clients, statistics, compounds; human dates; invalid values retained; no transport or permission escalation; validated handoff skips repeats without writes
+PASS production: 17 approved tools; owner/Negocio scope; incomplete writes and unknown/materializing reads denied; stale sessions denied; contact required; no live requests
+PASS contextual discovery: ten routes, 17 approved production tools, role restrictions, no fabricated actions, no requests
+PASS 11 requested utterances, Uruguay dates, AM/PM clarification, contact/service reference, seed validation, explicit preview, compound no cancellation, real permissions preserved
+PASS understanding: 18 role/plan/business combinations; interpretation never writes; unapproved tools and materializing requests blocked; clarification allowed without transport; stale sessions; missing/invalid dates and numbers; no requests or writes
+PASS finite private trial: authorization default denied, exact payloads, seven locally simulated writes/readbacks across two groups, replay and stale scope blocked; zero network requests
+PASS presentation: no verified state without re-read; actual server values only; no demo facts; period uses Uruguay time
+PASS reservation safety plan: default denied; exact five simulated writes; business alerts off before booking; re-read after every write; restore settings; no tokens in receipts; stale scope/replay blocked; no network

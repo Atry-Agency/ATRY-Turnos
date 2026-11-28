@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import type {AppPort} from '../app/port';
+import type {CloseoutPort} from './closeout-port';
 import type {Service} from '../contracts';
 import type {scopedApi} from '../infrastructure/scoped-api';
 import {parseCatalog} from '../services/repository';
@@ -10,7 +10,7 @@ import type {CloseoutEntry} from './closeout-model';
 import {financeMoney,inputMinor,type FinanceData} from './model';
 import {addExtraService,removeExtraService} from './extra-services';
 
-export function CloseoutExtras({entries,onChange,api,port,data,defaultMethod,disabled,showErrors}:{entries:CloseoutEntry[];onChange:(entries:CloseoutEntry[])=>void;api:ReturnType<typeof scopedApi>;port:AppPort;data:FinanceData;defaultMethod:string;disabled:boolean;showErrors:boolean}){
+export function CloseoutExtras({entries,onChange,api,port,data,defaultMethod,disabled,showErrors}:{entries:CloseoutEntry[];onChange:(entries:CloseoutEntry[])=>void;api:Pick<ReturnType<typeof scopedApi>,'read'>;port:CloseoutPort;data:FinanceData;defaultMethod:string;disabled:boolean;showErrors:boolean}){
  const [services,setServices]=useState<Service[]|null>(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0),[loading,setLoading]=useState(false),[problem,setProblem]=useState<{id:string;text:string}|null>(null);
  const needsServices=entries.some(e=>e.kind==='income');
  useEffect(()=>{if(!needsServices||services)return;let current=true;setLoading(true);setError('');void api.read('/services',v=>parseCatalog(v,[]).services,true).then(value=>{if(current)setServices(value)}).catch(e=>{if(current)setError((e as Error).message)}).finally(()=>{if(current)setLoading(false)});return()=>{current=false}},[needsServices,services,attempt,api]);

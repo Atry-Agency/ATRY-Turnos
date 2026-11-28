@@ -1,0 +1,9 @@
+
+> atry-turnos@1.2.0 test:finance-closeout
+> node scripts/react/finance-closeout-postgres.cjs && node scripts/react/finance-guidance-test.cjs && node scripts/react/finance-closeout-refinement-postgres.cjs && node scripts/react/finance-closeout-refinement-model.cjs && node scripts/react/finance-extra-services-test.cjs
+
+PASS intelligent closeout: explicit confirmation; fresh scoped quote; existing partial deduction; collective mixed methods; spontaneous work; expense; declared recovered opening; counted difference; atomic late-failure rollback; immutable audit; no booking-state edits; idempotent replay and payload-key rejection; staff/cross-business denial
+PASS financial guidance: financial role/capability/country questions, no transport or executable operations; explicit destinations only for owner/finance_core; negatives; exact count differences; unchanged tool catalogue
+PASS A05/A06/A07/A09: exact fixed/percentage discounts and courtesy, no fake cash; atomic cancellation via Agenda, late-failure rollback including cancellation; cancellation replay idempotent; exception-only and postponed/empty days; history 20+4 without duplicates and literal search; amount/permission/tenant guards; session-bound draft scope; day end metadata.
+PASS A04/A05 model: session/user/business isolation, 24h expiry, concurrent day drafts retained, confirmed-day deletion, malformed drafts rejected, logout cleanup; exact percentage rounding and courtesy without float money.
+PASS extra services: exact UYU/USD totals, repeated service quantity, removal, no expense mutation, currency/length guards, restored selection/custom amount, invalid draft rejection.
