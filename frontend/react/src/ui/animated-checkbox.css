@@ -1,0 +1,18 @@
+.animated-checkbox{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;min-width:22px;flex:0 0 22px;align-self:center;isolation:isolate}
+.animated-checkbox>input[type=checkbox]{position:absolute;inset:0;width:22px;min-width:22px;max-width:22px;height:22px;min-height:22px;max-height:22px;margin:0;padding:0;opacity:0;z-index:1;cursor:inherit}
+.animated-checkbox-face{display:grid;place-items:center;width:22px;height:22px;box-sizing:border-box;border:1.5px solid var(--closeout-field-border,var(--muted));border-radius:7px;background:var(--surface);color:var(--panel-on-action);pointer-events:none}
+.animated-checkbox-face>.i{width:16px;height:16px;stroke-width:2.3;opacity:0;transform:scale(.8)}
+.animated-checkbox-face path{stroke-dasharray:24;stroke-dashoffset:24}
+.animated-checkbox input:checked+.animated-checkbox-face{background:var(--panel-action);border-color:var(--panel-action)}
+.animated-checkbox input:checked+.animated-checkbox-face>.i{opacity:1;transform:scale(1)}
+.animated-checkbox input:checked+.animated-checkbox-face path{stroke-dashoffset:0}
+.animated-checkbox input:focus-visible+.animated-checkbox-face{outline:2px solid var(--panel-action);outline-offset:3px}
+.animated-checkbox input:disabled+.animated-checkbox-face{opacity:.5}
+
+@media(prefers-reduced-motion:no-preference){
+ .animated-checkbox-face{transition:background-color 180ms ease,border-color 180ms ease,transform 140ms ease}
+ .animated-checkbox-face>.i{transition:opacity 120ms ease,transform 180ms cubic-bezier(.2,.7,.25,1)}
+ .animated-checkbox-face path{transition:stroke-dashoffset 180ms cubic-bezier(.2,.7,.25,1)}
+ .animated-checkbox:active:has(input:not(:disabled)) .animated-checkbox-face{transform:scale(.92)}
+}
+@media(forced-colors:active){.animated-checkbox-face{forced-color-adjust:none;background:Canvas;border-color:CanvasText;color:HighlightText}.animated-checkbox input:checked+.animated-checkbox-face{background:Highlight;border-color:Highlight}.animated-checkbox input:focus-visible+.animated-checkbox-face{outline-color:Highlight}}

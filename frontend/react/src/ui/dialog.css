@@ -8,7 +8,7 @@
 .ui-dialog-body{container-type:inline-size;container-name:dialog-body;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;scroll-padding:var(--space-3);padding:var(--space-1);margin:0}
 .ui-dialog-body :is(input,select,textarea){scroll-margin-block:var(--space-4)}
 .ui-dialog .checkline{color:var(--ink)}
-.ui-dialog .checkline input[type=checkbox]{flex:0 0 var(--control-choice-size);width:var(--control-choice-size);min-width:var(--control-choice-size);max-width:var(--control-choice-size);height:var(--control-choice-size);min-height:var(--control-choice-size);max-height:var(--control-choice-size);margin:0;padding:0;align-self:center}
+.ui-dialog .checkline>input[type=checkbox]{flex:0 0 var(--control-choice-size);width:var(--control-choice-size);min-width:var(--control-choice-size);max-width:var(--control-choice-size);height:var(--control-choice-size);min-height:var(--control-choice-size);max-height:var(--control-choice-size);margin:0;padding:0;align-self:center}
 .ui-dialog .checkline>span{min-width:0;overflow-wrap:anywhere}
 .staff-service-list{gap:var(--space-1);padding:var(--space-3) var(--space-4)}
 .staff-service-list .checkline{padding:var(--space-1) 0;align-items:start}

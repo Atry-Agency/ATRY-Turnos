@@ -104,12 +104,43 @@ function seedShowcaseData(instance){
  instance.data.staff.forEach((person,i)=>person.name=['Sofía Pereira','Lucía Fernández','Valentina Costa','Martina Silva','Camila Méndez'][i]);
 }
 if(typeof module==='object'&&module.exports)module.exports={createDemo,plans};
-else{let showcaseSeeded=false;function ThemeForPreview(){return root.ATRY_THEME_CORE;}const query=new URLSearchParams(location.search),enabled=query.get('demo')==='1',instance=enabled?createDemo(query.get('plan'),plans):null;if(enabled&&query.get('demo_theme')?.length<2000){try{
+else{let showcaseSeeded=false;function ThemeForPreview(){return root.ATRY_THEME_CORE;}const query=new URLSearchParams(location.search),enabled=query.get('demo')==='1',instance=enabled?createDemo(query.get('plan'),plans):null;
+ const showcaseSource=query.get('source');
+ const bookingShowcase=instance&&['reserva','visita'].includes(showcaseSource)&&location.hash==='#/reservar/demo-negocioplan2'&&instance.number===2;
+ let publicStaffPhotos;
+ if(bookingShowcase){
+  const combined=showcaseSource==='visita';
+  Object.assign(instance.business,{
+   name:'Estudio Aurora',
+   multi_service_enabled:combined?1:0,
+   description:combined?'Coordiná varios servicios en una visita de ejemplo.':'Recorré una reserva de ejemplo, desde el profesional hasta la revisión.',
+  });
+  const profiles=[
+   {name:'Mateo',image:'mateo'},
+   {name:'Lucía',image:'lucia'},
+   {name:'Nicolás',image:'empleado-2'},
+  ];
+  const businessId=instance.business.id;
+  const photos=instance.data.staff.map((person,index)=>{
+   const profile=profiles[index];
+   person.name=profile.name;
+   return {staff_id:person.id,show_public:true,path:businessId+'/'+person.id+'/portrait.webp',url:'./assets/landing/demo-professionals/'+profile.image+'.jpg'};
+  });
+  publicStaffPhotos=(route)=>{
+   const url=new URL(route,location.origin);
+   if(url.searchParams.get('public')!=='1')return;
+   const catalog='/api/staff-photos/'+businessId;
+   if(url.pathname===catalog)return photos.map(({staff_id,show_public,path})=>({staff_id,show_public,path}));
+   const photo=photos.find(({staff_id})=>url.pathname===catalog+'/'+staff_id+'/portrait');
+   if(photo)return {url:photo.url};
+  };
+ }
+ if(enabled&&query.get('demo_theme')?.length<2000){try{
  const config=root.ATRY_THEME_CORE.validate(JSON.parse(query.get('demo_theme')),instance.business.plan);
  Object.assign(instance.business,{theme_config:config,name:(query.get('demo_name')||instance.business.name).trim().slice(0,28)||instance.business.name});
  seedShowcaseData(instance);
  }catch{/* Invalid visual URLs leave the ordinary isolated demo unchanged. */}}
- root.ATRY_DEMO={enabled,request:instance?.request,number:instance?.number,showcase:enabled&&query.get('showcase')==='1'&&root.parent!==root?{
+ root.ATRY_DEMO={enabled,request:instance?.request,number:instance?.number,publicStaffPhotos,showcase:enabled&&query.get('showcase')==='1'&&root.parent!==root?{
  apply(input){
   const config=ThemeForPreview().validate(input.theme_config||{},instance.business.plan);
   const name=typeof input.name==='string'?input.name.trim().slice(0,28):'Tu estudio';

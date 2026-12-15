@@ -119,3 +119,19 @@ html.ios-standalone{--landing-app-clearance:24px}
 .cta-premium:active{transform:translateY(1px)}
 .plan-grid article:focus-within,.features article:focus-within{outline:1px solid currentColor;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.cta-swap>span,.cta-premium:before{transition:none}.cta-premium:active{transform:none}}
+
+.booking-gallery-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:20px}
+.booking-gallery-links a{min-height:44px;max-width:100%;text-align:center}
+@media(max-width:560px){.booking-gallery-links{align-items:flex-start;flex-direction:column;gap:4px}.booking-gallery-links .button{width:100%}}
+
+.booking-gallery-review{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:center;
+ gap:clamp(20px,4vw,52px);
+ margin-top:32px;
+}
+.booking-gallery-review h3{margin:0 0 12px}
+.booking-gallery-review p{line-height:1.6;margin:0}
+.booking-gallery-review img{display:block;width:100%;height:auto;border-radius:18px}
+@media(max-width:760px){.booking-gallery-review{grid-template-columns:minmax(0,1fr)}}

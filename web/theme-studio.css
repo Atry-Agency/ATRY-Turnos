@@ -1,7 +1,7 @@
 
 /* Theme surfaces are scoped to the business. Platform administration keeps ATRY's own skin. */
 :root[data-appearance=business] body{background:var(--theme-bg)}
-:root[data-appearance=business] :is(.app-shell,.public-shell,:where(.modal-mask) .modal){--bg:var(--theme-bg);--surface:var(--theme-surface);--surface2:var(--theme-surface2);--surface3:var(--theme-surface2);--ink:var(--theme-ink);--muted:var(--theme-muted);--line:var(--theme-line);--radius:var(--theme-radius);--radius-card:var(--theme-radius);--shadow:var(--theme-shadow);color:var(--ink);background:var(--bg)}
+:root[data-appearance=business] :is(.app-shell,.public-shell,:where(.premium-confirmation-shell[data-personalized]),:where(.modal-mask) .modal){--bg:var(--theme-bg);--surface:var(--theme-surface);--surface2:var(--theme-surface2);--surface3:var(--theme-surface2);--ink:var(--theme-ink);--muted:var(--theme-muted);--line:var(--theme-line);--radius:var(--theme-radius);--radius-card:var(--theme-radius);--shadow:var(--theme-shadow);color:var(--ink);background:var(--bg)}
 :root[data-theme-collection=color-club] :is(.app-shell,.public-shell){--ink:var(--theme-canvas-ink);--muted:var(--theme-canvas-muted);--panel-action:var(--theme-canvas-action);--theme-action:var(--theme-canvas-action);color:var(--ink)}
 :root[data-theme-collection=color-club] :is(.app-shell,.public-shell) :is(.card,.metric,.topbar,.modal,.book-identity,.calendar-surface,.ag-workspace,.btn.secondary){--ink:var(--theme-ink);--muted:var(--theme-muted);--panel-action:var(--brand-action);--theme-action:var(--brand-action)}
 :root[data-appearance=business] :is(.app-shell,.public-shell) :is(.card,.metric,.topbar,.modal,.book-identity){background:var(--surface);color:var(--ink);border-color:var(--line)}
@@ -10,7 +10,7 @@
 :root[data-appearance=business] :is(.app-shell,.public-shell,.modal-mask) :is(input,select,textarea){background:var(--surface2);border-color:var(--line);color:var(--ink)}
 :root[data-appearance=business] .app-shell :is(.section-label,h1,h2,h3){color:var(--ink)}
 :root[data-appearance=business] .app-shell .sidebar .navlink.active{background:var(--bg);color:var(--ink)}
-:root[data-appearance-mode=dark] :is(.app-shell,.public-shell,.modal-mask){color-scheme:dark}
+:root[data-appearance-mode=dark] :is(.app-shell,.public-shell,:where(.premium-confirmation-shell[data-personalized]),.modal-mask){color-scheme:dark}
 :root[data-theme-font=system] :is(.app-shell,.public-shell,.modal-mask) :is(h1,h2,h3,h4,input,select,textarea,button,a,p,span,strong,small){font-family:system-ui,-apple-system,sans-serif}
 :root[data-theme-cards=flat] :is(.app-shell,.public-shell) :is(.card,.metric){box-shadow:none;border-color:transparent}
 :root[data-theme-cards=outlined] :is(.app-shell,.public-shell) :is(.card,.metric){box-shadow:none;border:1px solid var(--line)}

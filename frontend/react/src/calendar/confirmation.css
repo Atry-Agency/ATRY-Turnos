@@ -21,3 +21,42 @@
 @media(max-width:599px) and (max-height:740px){.premium-confirmation .confirmation-intro h1{font-size:30px}.premium-confirmation .confirmation-intro .intro{font-size:12px}.premium-confirmation .calendar-editorial-top{min-height:88px}.premium-confirmation .calendar-reservation-business{font-size:27px}.premium-confirmation .calendar-date-tile>strong{font-size:50px}.premium-confirmation .calendar-map-window{height:42px}}
 
 .premium-confirmation-shell{min-height:100dvh;background:#faf9fd}.premium-confirmation-shell[data-theme=dark]{background:#101015}.premium-confirmation .calendar-commerce-logo{display:block;width:64px;height:64px;object-fit:contain}.premium-confirmation .calendar-done{text-decoration:none}.premium-confirmation .confirmation-management{margin-top:24px;font-size:12px;color:var(--lab-muted)}.premium-confirmation .confirmation-management summary{cursor:pointer;min-height:44px;padding-block:12px}.premium-confirmation .confirmation-management .receipt-price{background:transparent;padding:14px 0;border:0;color:inherit}.premium-confirmation .receipt-price strong{color:var(--lab-ink);font-size:22px}.premium-confirmation .receipt-price small{color:var(--lab-muted)}.premium-confirmation .confirmation-management .actions{display:flex;flex-wrap:wrap;gap:8px}.premium-confirmation .confirmation-management p{font-size:12px;line-height:1.6}
+/* Public receipts inherit business tokens; the marketing illustration keeps its approved art direction. */
+.premium-confirmation-shell[data-personalized][data-theme]{background:var(--bg);color:var(--ink)}
+.premium-confirmation-shell[data-personalized] .premium-confirmation{color:var(--theme-canvas-ink,var(--ink));--lab-ink:var(--ink);--lab-muted:var(--theme-canvas-muted,var(--muted))}
+.premium-confirmation-shell[data-personalized] .receipt{background:var(--surface);border-color:var(--line)}
+.premium-confirmation-shell[data-personalized] .calendar-done{background:var(--panel-action-fill,var(--panel-action));color:var(--panel-on-action-fill,var(--panel-on-action))}
+.premium-confirmation-shell[data-personalized] .status:before{background:var(--panel-action);color:var(--panel-on-action)}
+.premium-confirmation .status:not([data-status=confirmed]):before{content:'·';background:transparent;color:currentColor;border:1px solid currentColor}
+.premium-confirmation-shell[data-personalized] .confirmation-intro h1{max-width:100%;text-wrap:balance}
+.premium-confirmation-shell[data-personalized] .confirmation-intro .intro{color:var(--theme-canvas-muted,var(--muted))}
+.premium-confirmation-shell[data-personalized] .confirmation-intro .status{color:var(--theme-canvas-ink,var(--ink))}
+.premium-confirmation-shell[data-personalized] :is(.calendar-reservation-summary,.client-calendar){--cal-ink:var(--ink);--cal-muted:var(--muted);--cal-inset:var(--surface2);--cal-panel:var(--surface);--cal-accent:var(--panel-action);--cal-line:var(--line)}
+.premium-confirmation-shell[data-personalized] .client-calendar{background:var(--surface2);border-color:var(--line)}
+.premium-confirmation-shell[data-personalized] .client-calendar-options{background:var(--surface);border-color:var(--line)}
+.premium-confirmation-shell[data-personalized] .client-calendar-label,.premium-confirmation-shell[data-personalized] .client-calendar-label small{color:var(--muted)}
+.booking-receipt-people{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+ .premium-confirmation-shell[data-personalized] .confirmation-intro{animation:booking-confirmation-enter 220ms ease-out}
+ .premium-confirmation-shell[data-personalized] .status[data-status=confirmed]:before{animation:booking-confirmation-check 260ms ease-out}
+ @keyframes booking-confirmation-enter{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+ @keyframes booking-confirmation-check{from{transform:scale(.75)}to{transform:scale(1)}}
+}
+
+.premium-confirmation-shell[data-personalized] .confirmation-management{color:var(--theme-canvas-ink,var(--ink));padding-top:12px}.premium-confirmation-shell[data-personalized] .confirmation-management>.receipt-footer{display:grid;gap:16px}.premium-confirmation-shell[data-personalized] .confirmation-management .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;margin:0}.premium-confirmation-shell[data-personalized] .confirmation-management .btn{margin:0;min-height:48px;width:100%;height:100%}.premium-confirmation-shell[data-personalized] .confirmation-management .visit-total{gap:16px;padding-block:16px;flex-wrap:wrap}.premium-confirmation-shell[data-personalized] .confirmation-management .receipt-footer>h3{display:flex;align-items:center;gap:8px;margin:0}.premium-confirmation-shell[data-personalized] .confirmation-management .receipt-footer p{margin:0}.premium-confirmation-shell[data-personalized] .confirmation-management .receipt-price{color:inherit}.premium-confirmation-shell[data-personalized] .confirmation-management .receipt-price strong{color:inherit}
+
+/* A native disclosure with the same precision as the receipt's other controls. */
+.premium-confirmation .confirmation-management>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:16px 12px;list-style:none;border-block:1px solid var(--line,var(--cal-line,#E8E6F0));font:500 14px/1.5 var(--font-data,system-ui);color:inherit;cursor:pointer}
+.premium-confirmation .confirmation-management>summary::-webkit-details-marker{display:none}
+.premium-confirmation .confirmation-management>summary::marker{content:''}
+.premium-confirmation .confirmation-management>summary>span{min-width:0}
+.confirmation-details-chevron{display:block;width:18px;height:18px;flex:none;transform:rotate(90deg)}
+.confirmation-management[open]>summary .confirmation-details-chevron{transform:rotate(270deg)}
+.premium-confirmation .confirmation-management>summary:focus-visible{outline:2px solid var(--brand-focus,#4754E6);outline-offset:4px;border-radius:4px}
+.confirmation-management[open]>summary{margin-bottom:20px}
+@media(prefers-reduced-motion:no-preference){.confirmation-details-chevron{transition:transform 160ms ease-out}}
+@media(hover:hover) and (pointer:fine){.premium-confirmation .confirmation-management>summary:hover{background:var(--surface2,var(--cal-inset));color:var(--ink,var(--cal-ink));border-radius:8px}}
+
+.premium-confirmation .confirmation-intro h1[tabindex="-1"]:focus{outline:none}
+
+@media(max-width:600px){.premium-confirmation-shell[data-personalized] .confirmation-management .actions{grid-template-columns:1fr}}

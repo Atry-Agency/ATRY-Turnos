@@ -36,7 +36,27 @@ const gateway=createPublicHandler({supabaseUrl:'https://regional-fixture.supabas
 const localPublic=async(url,init)=>{globalFixtureBody=init.body||'';await db.exec('RESET ROLE;SET ROLE service_role');try{return await gateway(new Request(url,{...init,headers:{...init.headers,origin:'https://local-fixture.test','x-forwarded-for':fixtureVisitor}}))}finally{await db.exec('RESET ROLE;SET ROLE authenticated');globalFixtureBody=''}};
 const adapter=createApiAdapter({auth:{client},config:{supabaseUrl:'https://regional-fixture.supabase.co',supabaseKey:'local-fixture'},fetchImpl:localPublic,protection:async()=>({turnstile_token:'local-fixture-only'})});let serial=Promise.resolve();const dist=path.resolve(__dirname,'../../frontend/react/dist'),web=path.resolve(__dirname,'../../web');
 const server=http.createServer((req,res)=>{if(!/^127\.0\.0\.1(?::\d+)?$/.test(req.headers.host||'')){res.writeHead(403);res.end();return;}res.setHeader('Cache-Control','no-store');const url=new URL(req.url,'http://localhost');
-if(url.pathname==='/runtime-config.js'){res.setHeader('Content-Type','text/javascript');res.end('window.ATRY_CONFIG={backend:"local",verificationOnly:true,phaseOneLocal:true,regionalBusinessContract:1,adminChatLocalValidation:'+Boolean(options.adminChat)+'};');return}
+if(url.pathname==='/runtime-config.js'){res.setHeader('Content-Type','text/javascript');res.end('window.ATRY_CONFIG={backend:"local",verificationOnly:true,phaseOneLocal:true,regionalBusinessContract:1,publicJourneyPortraits:'+Boolean(options.journeyPortraits)+',adminChatLocalValidation:'+Boolean(options.adminChat)+'};');return}
+if(options.journeyPortraits&&req.method==='GET'&&url.searchParams.get('public')==='1'){
+ const match=url.pathname.match(/^\/api\/staff-photos\/([a-z0-9-]+)(?:\/([a-z0-9-]+)\/portrait)?$/);
+ if(match){
+  const [,business,staff]=match;
+  const portraits=options.journeyPortraits[business]||{};
+  res.setHeader('Content-Type','application/json');
+  if(!staff){res.end(JSON.stringify(Object.keys(portraits).map(staff_id=>({staff_id,show_public:true,path:business+'/'+staff_id+'/portrait.webp'}))));return}
+  const portrait=portraits[staff];
+  if(portrait){res.end(JSON.stringify({url:'/journey-portraits/'+portrait+'.jpg'}));return}
+  res.writeHead(404);res.end('{}');return;
+ }
+}
+if(options.journeyPortraits&&req.method==='GET'){
+ const match=url.pathname.match(/^\/journey-portraits\/([a-z0-9-]+)\.jpg$/);
+ if(match){
+  const file=path.join(options.journeyPortraitDirectory,match[1]+'.jpg');
+  if(!fs.existsSync(file)){res.writeHead(404);res.end();return}
+  res.setHeader('Content-Type','image/jpeg');res.end(fs.readFileSync(file));return;
+ }
+}
 if(url.pathname==='/sw.js'){res.writeHead(404);res.end();return}
 if(url.pathname.endsWith('/events')){res.writeHead(200,{'Content-Type':'text/event-stream','Connection':'keep-alive'});res.write(': PostgreSQL local fixture\n\n');return}
 if(url.pathname.startsWith('/api/')){let body='';req.on('data',c=>{body+=c;if(body.length>65536)req.destroy()});req.on('end',()=>{serial=serial.then(async()=>{try{fixtureVisitor=String(req.headers['x-atry-local-fixture-id']||'preview-local').slice(0,80);const value=await adapter.request(req.url,{method:req.method,...(body?{body}:{})});res.setHeader('Content-Type',typeof value==='string'?'text/plain':'application/json');res.end(typeof value==='string'?value:JSON.stringify(value))}catch(e){res.writeHead(e.status||400,{'Content-Type':'application/json'});res.end(JSON.stringify({error:e.message}))}}).catch(()=>{});});return;}
