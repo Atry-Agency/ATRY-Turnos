@@ -40,6 +40,7 @@ export function BookingShowcase({country}:{country:CommercialCountry}){
   const retry=setInterval(send,900);
   function receive(event:MessageEvent){
    if(event.origin!==location.origin||event.source!==target)return;
+   if(event.data?.type==='atry-booking-showcase-close')setOpen(false);
    if(event.data?.type==='atry-showcase-ready')send();
    if(event.data?.type==='atry-showcase-applied')clearInterval(retry);
   }
