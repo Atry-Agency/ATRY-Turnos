@@ -9,8 +9,11 @@ try{
  const links=[...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map(x=>x[1].replaceAll('&amp;','&'));
  const baseline=JSON.parse(fs.readFileSync(path.join(root,'scripts/react/fixtures/landing-navigation-before-icons.json'),'utf8'));
  // The approved Finance story replaces the duplicate people section and adds its own anchor.
- const consolidated=new Set(['./?demo=1&plan=2#/app/clientes','./?demo=1&plan=2#/app/equipo']);
+ const consolidated=new Set(['./?demo=1&plan=2#/app/clientes','./?demo=1&plan=2#/app/equipo','./?demo=1&plan=2#/reservar/demo-negocioplan2']);
  for(const href of new Set(baseline.filter(href=>!consolidated.has(href))))assert.ok(links.includes(href),'Existing destination: '+href);
+ globalThis.location.hash='#pantallas-de-reservas';
+ const bookingHTML=require(path.join(temp,'landing.cjs')).render();
+ for(const source of ['reserva','visita'])assert.ok(bookingHTML.includes('demo=1&amp;plan=2&amp;source='+source+'#/reservar/demo-negocioplan2'));
  assert.ok(links.includes('#finanzas'),'Finance discovery anchor');
  assert.ok(links.every(href=>href&&!/^javascript:/i.test(href)),'Only meaningful destinations');
  for(const file of ['frontend/react/src/iatry/v3/OperationalPanel.tsx','frontend/react/src/iatry/v3/InstructionPlan.tsx'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/aria-label="Enviar (?:mensaje|respuesta)"[^>]*><PanelIcon name="arrow"\/>/,'Send controls retain their necessary icon');
