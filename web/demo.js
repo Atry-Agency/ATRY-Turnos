@@ -1,11 +1,12 @@
 /* Shared availability checks for the disposable demo, never a server adapter. */
 (function(root){'use strict';
 function create({biz,data}){
- const day=t=>new Date(Date.parse(t)-10800000).toISOString().slice(0,10);
+ const offset=biz.country==='PA'?'-05:00':'-03:00', offsetMs=biz.country==='PA'?18000000:10800000;
+ const day=t=>new Date(Date.parse(t)-offsetMs).toISOString().slice(0,10);
  const hours=p=>p.windows??Array.from({length:6},(_,i)=>({weekday:i+1,start_min:540,end_min:1140}));
  function available(serviceId,personId,t,ignore=[]){
   const v=data.services.find(v=>v.id===serviceId&&v.active),p=data.staff.find(p=>p.id===personId&&p.active);if(!v||!p||!p.service_ids?.includes(serviceId))return false;
-  const date=day(t),minute=(Date.parse(t)-Date.parse(date+'T00:00:00-03:00'))/60000,start=minute-Number(v.buffer_before_min||0),end=minute+Number(v.duration_min)+Number(v.buffer_after_min||0),weekday=new Date(date+'T12:00Z').getUTCDay();
+  const date=day(t),minute=(Date.parse(t)-Date.parse(date+'T00:00:00'+offset))/60000,start=minute-Number(v.buffer_before_min||0),end=minute+Number(v.duration_min)+Number(v.buffer_after_min||0),weekday=new Date(date+'T12:00Z').getUTCDay();
   if(!Number.isFinite(minute)||Date.parse(t)<Date.now()+Number(biz.min_notice_min||0)*60000||date>day(new Date(Date.now()+Number(biz.max_days||60)*86400000).toISOString())||start<0||end>1440||data.holidays.some(h=>h.day===date))return false;
   const exceptions=data.exceptions.filter(x=>x.staff_id===personId&&x.day===date),windows=exceptions.length?exceptions:hours(p).filter(x=>Number(x.weekday)===weekday);
   if(exceptions.some(x=>Number(x.closed))||!windows.some(w=>start>=Number(w.start_min)&&end<=Number(w.end_min)))return false;
@@ -14,7 +15,7 @@ function create({biz,data}){
   if(data.time_off.some(x=>x.staff_id===personId&&x.starts_at<until&&x.ends_at>from))return false;
   return !data.bookings.some(b=>!ignore.includes(b.id)&&b.staff_id===personId&&!['cancelled','no_show'].includes(b.status)&&(b.blocked_from||b.starts_at)<until&&(b.blocked_until||b.ends_at)>from);
  }
- function slots(date,personId,serviceId){const v=data.services.find(x=>x.id===serviceId&&x.active);if(!v||!/^\d{4}-\d\d-\d\d$/.test(date))return [];const step=Math.max(5,Number(biz.slot_step_min)||15);return data.staff.filter(p=>!personId||p.id===personId).flatMap(p=>Array.from({length:Math.ceil(1440/step)},(_,i)=>{const m=i*step,time=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),start=new Date(date+'T'+time+':00-03:00').toISOString();return {start,starts_at:start,time,staff_id:p.id,staff_name:p.name,end:new Date(Date.parse(start)+v.duration_min*60000).toISOString()};})).filter(x=>available(serviceId,x.staff_id,x.start));}
+ function slots(date,personId,serviceId){const v=data.services.find(x=>x.id===serviceId&&x.active);if(!v||!/^\d{4}-\d\d-\d\d$/.test(date))return [];const step=Math.max(5,Number(biz.slot_step_min)||15);return data.staff.filter(p=>!personId||p.id===personId).flatMap(p=>Array.from({length:Math.ceil(1440/step)},(_,i)=>{const m=i*step,time=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),start=new Date(date+'T'+time+':00'+offset).toISOString();return {start,starts_at:start,time,staff_id:p.id,staff_name:p.name,end:new Date(Date.parse(start)+v.duration_min*60000).toISOString()};})).filter(x=>available(serviceId,x.staff_id,x.start));}
  return {hours,available,slots};
 }
 root.ATRY_DEMO_SCHEDULE={create};
@@ -23,12 +24,13 @@ root.ATRY_DEMO_SCHEDULE={create};
 /* Isolated showcase. No fetch, SDK, storage writes or external delivery. */
 (function(root){
 'use strict';
-function createDemo(number,plans){
+function createDemo(number,plans,country){
+ const pa=country==='PA',offset=pa?'-05:00':'-03:00',offsetMs=pa?18000000:10800000;
  const ThemeCore=typeof module!=='undefined'&&module.exports?require('./theme-core'):root.ATRY_THEME_CORE;
- const n=Math.max(1,Math.min(3,Number(number)||1)),code=['individual','negocio','pro'][n-1],plan=structuredClone(plans[code]),stamp=()=>new Date().toISOString(),uid=()=>crypto.randomUUID(),day=offset=>new Date(Date.now()-10800000+offset*86400000).toISOString().slice(0,10),iso=(d,h)=>new Date(d+'T'+h+':00-03:00').toISOString();
- const user={id:'demo-user-'+n,name:'Propietario Demo '+n,email:'plan'+n+'@example.com',platform_admin:0},biz={id:'demo-business-'+n,name:'NegocioPlan'+n,slug:'demo-negocioplan'+n,sector:'Peluquería',description:'Demostración ficticia. No se toman reservas reales ni se envían mensajes.',email:'',phone:'',address:'',city:'Montevideo',role:'owner',plan:code,subscription_status:'active',is_active:1,subscription_started_at:stamp(),paid_until:'2099-01-01T03:00:00.000Z',trial_until:'2099-01-01T03:00:00.000Z',onboarding_completed:1,primary_color:n===1?'#4754E6':n===2?'#137E70':'#252525',secondary_color:'#00A5E2',appearance_mode:'light',logo_url:'./assets/brand/atry.png',timezone:'America/Montevideo',min_notice_min:0,max_days:60,cancel_notice_hours:12,slot_step_min:15,auto_confirm:1,allow_guest:1};
+ const n=Math.max(1,Math.min(3,Number(number)||1)),code=['individual','negocio','pro'][n-1],plan=structuredClone(plans[code]),stamp=()=>new Date().toISOString(),uid=()=>crypto.randomUUID(),day=offset=>new Date(Date.now()-offsetMs+offset*86400000).toISOString().slice(0,10),iso=(d,h)=>new Date(d+'T'+h+':00'+offset).toISOString();
+ const user={id:'demo-user-'+n,name:'Propietario Demo '+n,email:'plan'+n+'@example.com',platform_admin:0},biz={id:'demo-business-'+n,name:'NegocioPlan'+n,slug:'demo-negocioplan'+n,sector:'Peluquería',description:'Demostración ficticia. No se toman reservas reales ni se envían mensajes.',email:'',phone:'',address:'',city:pa?'Ciudad de Panamá':'Montevideo',country:pa?'PA':'UY',currency:pa?'USD':'UYU',locale:pa?'es-PA':'es-UY',role:'owner',plan:code,subscription_status:'active',is_active:1,subscription_started_at:stamp(),paid_until:'2099-01-01T03:00:00.000Z',trial_until:'2099-01-01T03:00:00.000Z',onboarding_completed:1,primary_color:n===1?'#4754E6':n===2?'#137E70':'#252525',secondary_color:'#00A5E2',appearance_mode:'light',logo_url:'./assets/brand/atry.png',timezone:pa?'America/Panama':'America/Montevideo',min_notice_min:0,max_days:60,cancel_notice_hours:12,slot_step_min:15,auto_confirm:1,allow_guest:1};
  plan.code=code;plan.price_uyu=0;
- const data={staff:Array.from({length:[1,3,5][n-1]},(_,i)=>({id:'demo-staff-'+i,business_id:biz.id,name:i?'Profesional '+(i+1):user.name,email:'',active:1,color:'#4754E6',user_id:i?null:user.id})),services:['Corte de pelo','Corte y barba','Peinado'].map((name,i)=>({id:'demo-service-'+i,business_id:biz.id,name,description:'Servicio ficticio para explorar el panel.',duration_min:[30,60,45][i],price_uyu:0,deposit_percent:0,buffer_before_min:0,buffer_after_min:0,active:1})),customers:Array.from({length:8},(_,i)=>({id:'demo-customer-'+i,business_id:biz.id,name:'Cliente Ejemplo '+(i+1),email:'',phone:'',notes:'Persona ficticia de demostración.',marketing_consent:0,visits:2})),bookings:[],recurring:[],waitlist:[],resources:[],breaks:[],exceptions:[],holidays:[],time_off:[],assignments:[],members:[],invitations:[],incidents:[]};
+ const data={staff:Array.from({length:[1,3,5][n-1]},(_,i)=>({id:'demo-staff-'+i,business_id:biz.id,name:i?'Profesional '+(i+1):user.name,email:'',active:1,color:'#4754E6',user_id:i?null:user.id})),services:['Corte de pelo','Corte y barba','Peinado'].map((name,i)=>({id:'demo-service-'+i,business_id:biz.id,name,description:'Servicio ficticio para explorar el panel.',duration_min:[30,60,45][i],price_uyu:0,...(pa?{currency:'USD',price_minor:0}:{}),deposit_percent:0,buffer_before_min:0,buffer_after_min:0,active:1})),customers:Array.from({length:8},(_,i)=>({id:'demo-customer-'+i,business_id:biz.id,name:'Cliente Ejemplo '+(i+1),email:'',phone:'',notes:'Persona ficticia de demostración.',marketing_consent:0,visits:2})),bookings:[],recurring:[],waitlist:[],resources:[],breaks:[],exceptions:[],holidays:[],time_off:[],assignments:[],members:[],invitations:[],incidents:[]};
  biz.multi_service_enabled=1;biz.theme_config=ThemeCore.defaults(code);biz.theme_revision=0;biz.primary_color='#4754E6';biz.secondary_color='#00A5E2';biz.appearance_mode=code==='pro'?'dark':'light';
  biz.staff_id=data.staff[0].id;for(const s of data.staff)s.service_ids=data.services.map(v=>v.id);for(const v of data.services)v.staff_ids=data.staff.map(s=>s.id);
  if(n>1)for(const [i,name,duration]of [[0,'Diseño de cejas',20],[1,'Depilación',35],[2,'Corte y terminación',45]]){const sid='demo-special-'+i,person=data.staff[i];data.services.push({id:sid,business_id:biz.id,name,description:'Ejemplo de visita con profesionales especializados.',duration_min:duration,price_uyu:0,deposit_percent:0,buffer_before_min:0,buffer_after_min:0,active:1,staff_ids:[person.id]});person.service_ids.push(sid);}
@@ -61,9 +63,9 @@ function createDemo(number,plans){
   if(tail==='/entitlements')return entitlements();
   if(tail==='/subscription')return {business:biz,entitlements:entitlements(),plans:Object.entries(plans).map(([code,x])=>({...x,code,price_uyu:0})),requests:[],settings:{whatsapp:'',tax_status:'pending'},tax_status:'pending'};
   if(tail==='/plan-requests')return fail(403,'La demo no registra contrataciones ni abre WhatsApp.');
-  if(tail==='/bookings'&&method==='GET'){const start=q.get('date')||day(0),end=new Date(Date.parse(start+'T00:00Z')+Number(q.get('days')||1)*86400000).toISOString().slice(0,10);return data.bookings.filter(b=>{const d=new Date(Date.parse(b.starts_at)-10800000).toISOString().slice(0,10);return d>=start&&d<end;}).map(decorate);}
+  if(tail==='/bookings'&&method==='GET'){const start=q.get('date')||day(0),end=new Date(Date.parse(start+'T00:00Z')+Number(q.get('days')||1)*86400000).toISOString().slice(0,10);return data.bookings.filter(b=>{const d=new Date(Date.parse(b.starts_at)-offsetMs).toISOString().slice(0,10);return d>=start&&d<end;}).map(decorate);}
   if(tail==='/availability')return {slots:slots(q.get('date')||day(1),q.get('staff_id'),q.get('service_id'))};
-  if(tail==='/dashboard'){const all=data.bookings.map(decorate);return {today:all.filter(b=>b.starts_at.slice(0,10)===day(0)),today_count:all.filter(b=>new Date(Date.parse(b.starts_at)-10800000).toISOString().slice(0,10)===day(0)&&!['cancelled','no_show'].includes(b.status)).length,upcoming:all.filter(b=>Date.parse(b.starts_at)>Date.now()&&['pending','confirmed'].includes(b.status)).sort((a,b)=>a.starts_at.localeCompare(b.starts_at)).slice(0,8),customers:data.customers.length,staff:data.staff.length,services:data.services.length,waitlist:data.waitlist.length,totals:{total:all.length,completed_revenue:0,cancelled:all.filter(b=>b.status==='cancelled').length,no_show:0},daily:Array.from({length:7},(_,i)=>({day:day(i-6),n:all.filter(b=>new Date(Date.parse(b.starts_at)-10800000).toISOString().slice(0,10)===day(i-6)&&b.status!=='cancelled').length})),insights:['Datos ficticios. Los cambios se descartan al recargar esta demostración.']};}
+  if(tail==='/dashboard'){const all=data.bookings.map(decorate);return {today:all.filter(b=>b.starts_at.slice(0,10)===day(0)),today_count:all.filter(b=>new Date(Date.parse(b.starts_at)-offsetMs).toISOString().slice(0,10)===day(0)&&!['cancelled','no_show'].includes(b.status)).length,upcoming:all.filter(b=>Date.parse(b.starts_at)>Date.now()&&['pending','confirmed'].includes(b.status)).sort((a,b)=>a.starts_at.localeCompare(b.starts_at)).slice(0,8),customers:data.customers.length,staff:data.staff.length,services:data.services.length,waitlist:data.waitlist.length,totals:{total:all.length,completed_revenue:0,cancelled:all.filter(b=>b.status==='cancelled').length,no_show:0},daily:Array.from({length:7},(_,i)=>({day:day(i-6),n:all.filter(b=>new Date(Date.parse(b.starts_at)-offsetMs).toISOString().slice(0,10)===day(i-6)&&b.status!=='cancelled').length})),insights:['Datos ficticios. Los cambios se descartan al recargar esta demostración.']};}
   if(tail==='/statistics')return {total:data.bookings.length,completed:8,cancelled:2};
   if(tail==='/scheduling')return {breaks:data.breaks,exceptions:data.exceptions,holidays:data.holidays,resources:data.resources,assignments:data.assignments};
   if(tail==='/notification-preferences'){if(method!=='GET')return fail(403,'Los envíos están deshabilitados permanentemente en la demo.');return {...preferences};}
@@ -72,7 +74,7 @@ function createDemo(number,plans){
   if(tail==='/invitations'&&method!=='GET')return fail(403,'La demo no envía invitaciones.');
   if(tail==='/support')return fail(403,'La demo no registra incidencias ni envía mensajes.');
   if(tail==='/export/bookings')return 'Cliente,Servicio,Estado\n'+data.bookings.map(decorate).map(b=>[b.customer_name,b.service_name,b.status].join(',')).join('\n');
-  if(tail==='/smartslots')return {date:q.get('date')||day(1),method:'Demostración en memoria, sin disponibilidad real',suggestions:slots(q.get('date')||day(1),null,data.services[0].id).slice(0,3).map(s=>({service_name:data.services[0].name,staff_name:s.staff_name,time:new Date(Date.parse(s.start)-10800000).toISOString().slice(11,16)})),opportunities:[],offers:[],slots:[],message:'Oportunidades ficticias; no se envían ofertas.'};
+  if(tail==='/smartslots')return {date:q.get('date')||day(1),method:'Demostración en memoria, sin disponibilidad real',suggestions:slots(q.get('date')||day(1),null,data.services[0].id).slice(0,3).map(s=>({service_name:data.services[0].name,staff_name:s.staff_name,time:new Date(Date.parse(s.start)-offsetMs).toISOString().slice(11,16)})),opportunities:[],offers:[],slots:[],message:'Oportunidades ficticias; no se envían ofertas.'};
   if(tail==='/insights')return {bookings:data.bookings.length,cancelled:2,no_show:0,recurrent_customers:8,completed_service_value:0,forecast_service_value:0,payment_explanation:'Demostración: no hay cobros ni envíos.',occupancy:data.staff.map(s=>({name:s.name,booked_minutes:60,scheduled_minutes:480,occupancy_percent:12.5})),occupancy_method:'Datos de ejemplo en memoria',popular_services:data.services.map(s=>({name:s.name,count:4})),demand_hours:[{hour:'10',count:6}],weekly:[],monthly:[],period:{from:day(-30),to:day(0)},totals:{bookings:data.bookings.length,revenue:0,completed:8,cancelled:2,no_show:0},daily:[],services:[],staff:[],customers:[],suggestions:['Demostración ficticia; sin ingresos ni consumo real.']};
   let r=tail.match(/^\/staff\/([^/]+)\/hours$/);if(r){const s=data.staff.find(s=>s.id===r[1]);if(!s)return fail(404,'Profesional no encontrado');if(method!=='GET')s.windows=body.windows||body.hours;return schedule.hours(s);}
   r=tail.match(/^\/customers\/([^/]+)\/history$/);if(r)return {customer:data.customers.find(c=>c.id===r[1]),bookings:data.bookings.filter(b=>b.customer_id===r[1]).map(decorate),recurring:[],summary:{visits:2,cancelled:0,no_show:0,total_spent:0}};
@@ -104,10 +106,11 @@ function seedShowcaseData(instance){
  instance.data.staff.forEach((person,i)=>person.name=['Sofía Pereira','Lucía Fernández','Valentina Costa','Martina Silva','Camila Méndez'][i]);
 }
 if(typeof module==='object'&&module.exports)module.exports={createDemo,plans};
-else{let showcaseSeeded=false;function ThemeForPreview(){return root.ATRY_THEME_CORE;}const query=new URLSearchParams(location.search),enabled=query.get('demo')==='1',instance=enabled?createDemo(query.get('plan'),plans):null;
+else{let showcaseSeeded=false;function ThemeForPreview(){return root.ATRY_THEME_CORE;}const query=new URLSearchParams(location.search),enabled=query.get('demo')==='1',instance=enabled?createDemo(query.get('plan'),plans,query.get('country')):null;
  const showcaseSource=query.get('source');
  const bookingShowcase=instance&&['reserva','visita'].includes(showcaseSource)&&location.hash==='#/reservar/demo-negocioplan2'&&instance.number===2;
- let publicStaffPhotos;
+ const previewImage=value=>typeof value==='string'&&value.length<2800000&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value)?value:'';
+ let publicStaffPhotos,defaultProfessionalNames;
  if(bookingShowcase){
   const combined=showcaseSource==='visita';
   Object.assign(instance.business,{
@@ -120,6 +123,7 @@ else{let showcaseSeeded=false;function ThemeForPreview(){return root.ATRY_THEME_
    {name:'Lucía',image:'lucia'},
    {name:'Nicolás',image:'empleado-2'},
   ];
+  defaultProfessionalNames=profiles.map(profile=>profile.name);
   const businessId=instance.business.id;
   const photos=instance.data.staff.map((person,index)=>{
    const profile=profiles[index];
@@ -144,8 +148,15 @@ else{let showcaseSeeded=false;function ThemeForPreview(){return root.ATRY_THEME_
  apply(input){
   const config=ThemeForPreview().validate(input.theme_config||{},instance.business.plan);
   const name=typeof input.name==='string'?input.name.trim().slice(0,28):'Tu estudio';
-  Object.assign(instance.business,{name:name||'Tu estudio',theme_config:config,description:'Tu próximo momento empieza acá. Elegí cómo querés disfrutarlo.'});
-  if(!showcaseSeeded){seedShowcaseData(instance);showcaseSeeded=true;}
+  Object.assign(instance.business,{name:name||'Tu estudio',theme_config:config,description:bookingShowcase?instance.business.description:'Tu próximo momento empieza acá. Elegí cómo querés disfrutarlo.'});
+  if(bookingShowcase){
+   instance.business.logo_url=previewImage(input.logo);
+   if(Array.isArray(input.team))instance.data.staff.forEach((person,index)=>{
+    const profile=input.team[index];
+    person.name=(typeof profile?.name==='string'?profile.name.trim().slice(0,32):'')||defaultProfessionalNames[index];
+    person.demo_portrait=previewImage(profile?.portrait);
+   });
+  }else if(!showcaseSeeded){seedShowcaseData(instance);showcaseSeeded=true;}
   return structuredClone(instance.business);
  }
 }:null,loginPlan:email=>/^plan[123]@example\.com$/i.test(email||'')?Number(email[4]):0};}

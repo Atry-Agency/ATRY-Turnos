@@ -1,7 +1,7 @@
 import type {BusinessLocation,BookingLocation} from '../location/model';
 export interface PublicBusiness extends BusinessLocation{timezone?:string;currency?:string;locale?:string;id:string;slug:string;name:string;plan:string;description?:string;sector?:string;city?:string;address?:string;logo_url?:string;theme_config?:unknown;max_days:number;cancel_notice_hours:number;multi_service_enabled?:number|boolean}
 export interface PublicService{currency?:string;price_minor?:number;id:string;name:string;description:string;duration_min:number;price_uyu:number}
-export interface PublicPerson{id:string;name:string;service_ids:string[]}
+export interface PublicPerson{id:string;name:string;service_ids:string[];demo_portrait?:string}
 export interface PublicCatalog{business:PublicBusiness;services:PublicService[];staff:PublicPerson[];bookable:boolean;waitlist_enabled?:boolean}
 export interface PublicSlot{start:string;staff_id:string;time:string}
 export interface Receipt extends BookingLocation{currency?:string;price_minor?:number;business_timezone?:string;business_currency?:string;business_logo_url?:string;business_appearance_mode?:string;business_id?:string;staff_id?:string;status:string;business_name?:string;service_name?:string;staff_name?:string;starts_at:string;ends_at?:string;business_address?:string;id?:string;price_uyu:number;customer_name?:string;manage_token?:string;cancel_notice_hours:number;visit?:boolean}

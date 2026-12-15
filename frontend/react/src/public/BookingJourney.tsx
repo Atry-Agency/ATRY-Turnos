@@ -3,7 +3,8 @@ import type {AppPort} from '../app/port';
 import {Button} from '../ui/primitives';
 import {Icon} from '../ui/Icon';
 import {PublicStaffAvatar} from './StaffAvatar';
-import type {PublicPerson} from './contracts';
+import {Theme} from '../domain/theme';
+import type {PublicBusiness,PublicPerson} from './contracts';
 import './booking-journey.css';
 /** Presentation only: the booking components retain all choices, quotes and submission logic. */
 export function JourneyProgress({steps,current,onBack,locked}:{steps:string[];current:number;onBack:()=>void;locked:boolean}){
@@ -37,7 +38,8 @@ export function ProfessionalChoice({people,businessId,port,selected,onChoose,dis
   </div>
  );
 }
-export function BookingHandoff({title,detail,portrait,action,animate=false,transitionOnly=false}:{title:string;detail?:string;portrait?:ReactNode;action?:ReactNode;animate?:boolean;transitionOnly?:boolean}){
+export function BookingHandoff({title,detail,portrait,action,business,animate=false,transitionOnly=false}:{title:string;detail?:string;portrait?:ReactNode;action?:ReactNode;business:PublicBusiness;animate?:boolean;transitionOnly?:boolean}){
+ const logo=Theme.effective(business,true).logo;
  return (
   <>
    {animate&&<div className="booking-scene-transition" aria-hidden="true">
@@ -45,7 +47,12 @@ export function BookingHandoff({title,detail,portrait,action,animate=false,trans
     <div className="booking-scene-transition-content">
      <span className="booking-scene-transition-title"><span>{title}</span></span>
     </div>
-    <span className="booking-scene-transition-brand"/>
+    <span className="booking-scene-transition-brand">
+     <img src={logo||'./assets/brand/atry.png'} alt="" width={28} height={28} onError={event=>{
+      if(event.currentTarget.getAttribute('src')!=='./assets/brand/atry.png')event.currentTarget.src='./assets/brand/atry.png';
+     }}/>
+     <span>{business.name}</span>
+    </span>
    </div>}
    {!transitionOnly&&<div className="booking-selection booking-handoff">
    {portrait&&<div className="booking-handoff-portrait">{portrait}</div>}

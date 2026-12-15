@@ -30,6 +30,10 @@ if(import.meta.env.DEV&&window.ATRY_DEMO?.enabled&&window.ATRY_DEMO.request){
   return result;
  };
 }
+if(window.ATRY_DEMO?.showcase){
+ document.documentElement.dataset.embeddedDemo='';
+ if(new URLSearchParams(location.search).get('source')==='reserva')document.documentElement.dataset.bookingShowcase='';
+}
 const root=createRoot(document.getElementById('root')!);let model:ApplicationModel|null=null,disposed=false;
 async function start(){try{const config=window.ATRY_CONFIG,cloud=config?.backend==='supabase'&&!window.ATRY_DEMO?.enabled?(await import('./infrastructure/cloud-runtime')).createCloudRuntime(config):undefined;if(disposed)return;model=new ApplicationModel({config,cloud});root.render(<NativeApp model={model}/>)}catch(error){if(!disposed)root.render(<div className="closing"><h2>No pudimos iniciar Atry Turnos</h2><p>{error instanceof Error?error.message:'Reintentá la conexión.'}</p><button className="btn" onClick={()=>location.reload()}>Reintentar</button></div>)}}
 void start();

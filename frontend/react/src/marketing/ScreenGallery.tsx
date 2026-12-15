@@ -5,7 +5,7 @@ type Screen=keyof typeof screens;
 const bookingAnchor='#pantallas-de-reservas';
 function initialScreen():Screen{return location.hash===bookingAnchor?'reservas':'panel'}
 
-export function ScreenGallery(){const [selected,setSelected]=useState<Screen>(initialScreen),[displayed,setDisplayed]=useState<Screen>(initialScreen),[busy,setBusy]=useState(false),[error,setError]=useState(''),[touched,setTouched]=useState(false),sequence=useRef(0),image=useRef<HTMLImageElement>(null),buttons=useRef<(HTMLButtonElement|null)[]>([]),animation=useRef<Animation|null>(null),keys=Object.keys(screens) as Screen[];useEffect(()=>()=>{sequence.current++;animation.current?.cancel()},[]);
+export function ScreenGallery({country='UY'}:{country?:'UY'|'PA'}){const [selected,setSelected]=useState<Screen>(initialScreen),[displayed,setDisplayed]=useState<Screen>(initialScreen),[busy,setBusy]=useState(false),[error,setError]=useState(''),[touched,setTouched]=useState(false),sequence=useRef(0),image=useRef<HTMLImageElement>(null),buttons=useRef<(HTMLButtonElement|null)[]>([]),animation=useRef<Animation|null>(null),keys=Object.keys(screens) as Screen[];useEffect(()=>()=>{sequence.current++;animation.current?.cancel()},[]);
  useEffect(()=>{
   const showBooking=()=>{if(location.hash===bookingAnchor)void choose('reservas')};
   window.addEventListener('hashchange',showBooking);
@@ -16,8 +16,8 @@ async function choose(key:Screen){const request=++sequence.current;setSelected(k
   <h3 id="booking-gallery-review-title">Todo claro antes de confirmar.</h3>
   <p>La hora, la fecha y el retrato del profesional quedan a la vista junto con el servicio, la duración y el precio. Desde ahí el cliente puede volver a cambiar el horario.</p>
   <div className="booking-gallery-links">
-  <a className="button" href="./?demo=1&plan=2&source=reserva#/reservar/demo-negocioplan2">Probá elegir profesional</a>
-  <a className="text-link" href="./?demo=1&plan=2&source=visita#/reservar/demo-negocioplan2">Probá una visita combinada</a>
+  <a className="button" href={'./?demo=1&plan=2&source=reserva'+(country==='PA'?'&country=PA':'')+'#/reservar/demo-negocioplan2'}>Probá elegir profesional</a>
+  <a className="text-link" href={'./?demo=1&plan=2&source=visita'+(country==='PA'?'&country=PA':'')+'#/reservar/demo-negocioplan2'}>Probá una visita combinada</a>
   <a className="text-link" href="#despues-de-reservar">Mirá el comprobante</a>
   </div>
  </div>

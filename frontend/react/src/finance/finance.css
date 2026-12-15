@@ -65,3 +65,11 @@
 @media(max-height:560px){.finance-closeout{height:calc(var(--wa-visible-height,100dvh) - 2 * var(--dialog-clearance));padding:12px}.finance-closeout .modal-head{margin-bottom:8px}.finance-closeout .modal-head h2{font-size:19px}.finance-closeout .closeout-identity{--iatry-size:32px;gap:8px}.closeout-identity-copy small{display:none}.finance-closeout .ui-dialog-body--content{display:block;overflow-y:auto;overflow-x:hidden}.closeout-shell{display:block;overflow:visible}.closeout-progress{padding-bottom:12px}.closeout-progress>p{margin-bottom:5px}.closeout-step{display:grid;overflow:visible;min-height:120px}.closeout-footer{margin-top:12px;padding-top:12px;gap:8px 16px}.closeout-footer small{display:none}.closeout-footer strong{font-size:20px}.finance-closeout .closeout-pause{grid-column:1;grid-row:2;justify-self:start;text-align:left;max-width:none}.closeout-footer .actions{grid-column:2;grid-row:1 / span 2}}
 
 .closeout-body-content{display:contents}.finance-closeout [hidden]{display:none}.closeout-footer[data-recovering]{grid-template-columns:minmax(0,1fr);font:13px/1.5 var(--font-data,system-ui);color:var(--muted)}
+
+.closeout-day .field{width:100%}
+.finance-closeout .closeout-day input[type=date]{display:block;width:100%;max-width:100%;box-sizing:border-box}
+.closeout-view-options>summary::after{content:none}
+@media(max-width:600px){
+ .closeout-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:end}
+ .closeout-view-options[open]{grid-column:1/-1}
+}

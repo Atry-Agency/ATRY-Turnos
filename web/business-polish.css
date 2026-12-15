@@ -219,3 +219,9 @@ button.is-refreshing>.i-refresh{animation:atry-refresh-turn .85s linear infinite
  .cc-business-meta>span{flex:1 1 140px}
  .cc-business-entry>.cc-business-open{grid-column:1/-1;grid-row:auto;justify-content:flex-end;min-height:44px}
 }
+
+/* The landing's phone frame already supplies the space for its status bar. */
+@media(max-width:1000px){
+ :root[data-embedded-demo] .app-shell .sidebar.sidebar{padding-top:12px}
+ :root[data-embedded-demo] .app-shell .sidebar.sidebar>.sidebar-close{top:8px}
+}
