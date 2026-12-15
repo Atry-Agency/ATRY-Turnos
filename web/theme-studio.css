@@ -143,3 +143,8 @@
 
 .ts-preview-frame[data-color-club] .ts-preview-content main>header:not(.ts-public-identity)>strong{color:var(--sp-canvas-ink)}
 .ts-preview-frame[data-color-club] .ts-preview-content main>header:not(.ts-public-identity)>:is(small,span),.ts-preview-frame[data-color-club] .ts-preview-content main>small{color:var(--sp-canvas-muted)}
+/* The embedded, memory-only demo is identified by its caption on the landing. */
+:root[data-showcase=true] .integration-notice{display:none}
+@media(max-width:380px){
+ :root[data-showcase=true] .dashboard-metrics.grid4{grid-template-columns:minmax(0,1fr)}
+}

@@ -1,25 +1,41 @@
 import {useEffect,useRef,useState} from 'react';
-import {MarketingIcon} from './Icon';
-const screens={panel:{label:'INICIO',title:'Tu negocio, de un vistazo',alt:'Panel real con próximos turnos y actividad semanal del negocio',caption:'Próximos turnos y actividad del negocio. Una primera mirada para saber por dónde empezar. Resumen y estadísticas desde Negocio.'},agenda:{label:'AGENDA',title:'Cada turno en su lugar',alt:'Agenda real de ATRY Turnos con horarios, profesionales y estados de las reservas',caption:'Día, semana y mes. Encontrá cada turno y filtrá por profesional según tu plan. Los horarios disponibles se comprueban al reservar.'},reservas:{label:'RESERVAS',title:'Reservar, así de simple',alt:'Página real de reservas con tarjetas de profesionales y retratos ficticios',caption:'Elegí con quién atenderte y seguí al próximo paso con una transición que reconoce tu elección. Si el negocio habilita visitas combinadas, podés coordinar varios servicios en el mismo turno.'},finanzas:{label:'FINANZAS Y CAJA',title:'Tus cuentas, más claras',alt:'Pantalla real de Finanzas con cobros, gastos y saldos pendientes; datos ficticios',caption:'Separá el trabajo realizado del dinero recibido. Registrá cobros y gastos, seguí los saldos pendientes y abrí o cerrá tu caja. En los tres planes.'}};
+import {LibraryIcon} from '../ui/LibraryIcon';
+import {FinancePreview,VisitPreview} from './ProductPreview';
+const screens={panel:{label:'INICIO',title:'Inicio',icon:'house',caption:'Próximos turnos y actividad del negocio. Una primera mirada para saber por dónde empezar. Resumen y estadísticas desde Negocio.'},agenda:{label:'AGENDA',title:'Agenda',icon:'calendar-days',caption:'Día, semana y mes. Encontrá cada turno y filtrá por profesional según tu plan. Los horarios disponibles se comprueban al reservar.'},reservas:{label:'RESERVAS',title:'Reservas',icon:'calendar-check-2',caption:'Elegí con quién atenderte y seguí al próximo paso con una transición que reconoce tu elección. Si el negocio habilita visitas combinadas, podés coordinar hasta seis servicios en el mismo turno.'},finanzas:{label:'FINANZAS Y CAJA',title:'Finanzas',icon:'wallet',caption:'Compará lo que entró y lo que gastaste. Al cerrar la caja, IAtry te guía para revisar cada cobro.'}};
 type Screen=keyof typeof screens;
 const bookingAnchor='#pantallas-de-reservas';
 function initialScreen():Screen{return location.hash===bookingAnchor?'reservas':'panel'}
 
-export function ScreenGallery({country='UY'}:{country?:'UY'|'PA'}){const [selected,setSelected]=useState<Screen>(initialScreen),[displayed,setDisplayed]=useState<Screen>(initialScreen),[busy,setBusy]=useState(false),[error,setError]=useState(''),[touched,setTouched]=useState(false),sequence=useRef(0),image=useRef<HTMLImageElement>(null),buttons=useRef<(HTMLButtonElement|null)[]>([]),animation=useRef<Animation|null>(null),keys=Object.keys(screens) as Screen[];useEffect(()=>()=>{sequence.current++;animation.current?.cancel()},[]);
+export function ScreenGallery({country='UY'}:{country?:'UY'|'PA'}){const [selected,choose]=useState<Screen>(initialScreen),buttons=useRef<(HTMLButtonElement|null)[]>([]),keys=Object.keys(screens) as Screen[];
+ const booking=selected==='reservas',finance=selected==='finanzas';
+ const path=booking?'/reservar/demo-negocioplan2':'/app/'+(selected==='panel'?'inicio':selected);
+ const base='./?demo=1&plan=2&country='+country+(booking?'&source=reserva':'');
+ const frame=useRef<HTMLIFrameElement>(null);
+ useEffect(()=>{
+  function receive(event:MessageEvent){
+   if(event.origin!==location.origin||event.source!==frame.current?.contentWindow)return;
+   if(event.data?.type==='atry-booking-showcase-close')choose('panel');
+   if(!booking&&event.data?.type==='atry-showcase-ready')frame.current?.contentWindow?.postMessage({type:'atry-showcase-theme',name:'Estudio Aurora',view:'panel',theme_config:{version:1,primary:'#4754E6'}},location.origin);
+  }
+  window.addEventListener('message',receive);
+  return()=>window.removeEventListener('message',receive);
+ },[booking]);
  useEffect(()=>{
   const showBooking=()=>{if(location.hash===bookingAnchor)void choose('reservas')};
   window.addEventListener('hashchange',showBooking);
   return ()=>window.removeEventListener('hashchange',showBooking);
  },[]);
-async function choose(key:Screen){const request=++sequence.current;setSelected(key);setBusy(true);setError('');try{const next=new Image();next.src='./assets/landing/'+key+'.webp';await next.decode();if(request!==sequence.current)return;setDisplayed(key);setTouched(true);requestAnimationFrame(()=>{if(request===sequence.current&&!matchMedia('(prefers-reduced-motion: reduce)').matches){animation.current?.cancel();animation.current=image.current?.animate([{opacity:.65},{opacity:1}],{duration:160,easing:'ease-out'})||null}})}catch{if(request===sequence.current)setError('No pudimos cargar esta captura. Seguís viendo la anterior; podés intentar de nuevo.')}finally{if(request===sequence.current)setBusy(false)}}return <><div id="pantallas-de-reservas" className="screen-tabs" role="tablist" aria-label="Explorar pantallas del producto">{keys.map((key,i)=><button key={key} ref={node=>{buttons.current[i]=node}} role="tab" id={'tab-'+key} aria-controls="screen-panel" aria-selected={selected===key} data-screen={key} tabIndex={selected===key?0:-1} onClick={()=>void choose(key)} onKeyDown={e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const index=e.key==='Home'?0:e.key==='End'?keys.length-1:(i+(e.key==='ArrowRight'?1:-1)+keys.length)%keys.length;buttons.current[index]?.focus();void choose(keys[index])}}>{'0'+(i+1)} <span>{screens[key].title}</span></button>)}</div><div className="product-view" role="tabpanel" id="screen-panel" aria-labelledby={'tab-'+selected} aria-busy={busy} tabIndex={0}><div className="browser-bar"><span aria-hidden="true">● ● ●</span><span data-screen-label>ATRY TURNOS / {screens[displayed].label}</span><a href={'./assets/landing/'+displayed+'.webp'} data-screen-full target="_blank" rel="noopener" aria-label="Abrir captura en tamaño completo">Ampliar <MarketingIcon kind="expand"/></a></div><img ref={image} data-screen-image src={'./assets/landing/'+displayed+'.webp'} width={1280} height={720} alt={touched||displayed!=='panel'?screens[displayed].alt:'Panel de negocio con resumen y próximos turnos'} loading="lazy" decoding="async"/></div><div className="screen-caption"><p data-screen-caption aria-live="polite">{error||screens[displayed].caption}</p><span>Pantallas reales · Datos ficticios</span></div>{displayed==='reservas'&&<section className="booking-gallery-review" aria-labelledby="booking-gallery-review-title">
+return <><div id="pantallas-de-reservas" className="screen-tabs" role="tablist" aria-label="Explorar pantallas del producto">{keys.map((key,i)=><button key={key} ref={node=>{buttons.current[i]=node}} role="tab" id={'tab-'+key} aria-controls="screen-panel" aria-selected={selected===key} data-screen={key} tabIndex={selected===key?0:-1} onClick={()=>void choose(key)} onKeyDown={e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const index=e.key==='Home'?0:e.key==='End'?keys.length-1:(i+(e.key==='ArrowRight'?1:-1)+keys.length)%keys.length;buttons.current[index]?.focus();void choose(keys[index])}}><LibraryIcon name={screens[key].icon}/><span>{screens[key].title}</span></button>)}</div><div className="product-view" role="tabpanel" id="screen-panel" aria-labelledby={'tab-'+selected} tabIndex={0}><div className="browser-bar"><span aria-hidden="true">● ● ●</span><span data-screen-label>ATRY TURNOS / {screens[selected].label}</span><a href={finance?'#finanzas':booking?'#reserva-en-vivo':base+'#'+path} data-screen-full>{finance?'Ver cierre':booking?'Personalizar':'Abrir demo'} <LibraryIcon className="marketing-icon" name={finance||booking?'chevron-down':'external-link'}/></a></div>
+ {finance?<FinancePreview country={country}/>:<iframe className="product-demo-frame" ref={frame} key={base+path} title={'Demo interactiva de '+screens[selected].label} src={base+'&showcase=1#'+path} sandbox="allow-scripts allow-same-origin allow-forms" loading="lazy" referrerPolicy="no-referrer"/>}
+ </div><div className="screen-caption"><p data-screen-caption aria-live="polite">{screens[selected].caption}</p><span>Demo interactiva · Datos ficticios</span></div>{booking&&<section className="booking-gallery-review" aria-labelledby="booking-gallery-review-title">
  <div>
-  <h3 id="booking-gallery-review-title">Todo claro antes de confirmar.</h3>
-  <p>La hora, la fecha y el retrato del profesional quedan a la vista junto con el servicio, la duración y el precio. Desde ahí el cliente puede volver a cambiar el horario.</p>
+  <h3 id="booking-gallery-review-title">Varios servicios, una sola visita.</h3>
+  <p>Si activás las visitas combinadas, tu cliente elige hasta seis servicios distintos y decide el orden. ATRY busca horarios consecutivos con profesionales disponibles y muestra el recorrido antes de confirmar.</p>
   <div className="booking-gallery-links">
-  <a className="button" href={'./?demo=1&plan=2&source=reserva'+(country==='PA'?'&country=PA':'')+'#/reservar/demo-negocioplan2'}>Probá elegir profesional</a>
+  <a className="button" href="#reserva-en-vivo">Probá la reserva completa</a>
   <a className="text-link" href={'./?demo=1&plan=2&source=visita'+(country==='PA'?'&country=PA':'')+'#/reservar/demo-negocioplan2'}>Probá una visita combinada</a>
   <a className="text-link" href="#despues-de-reservar">Mirá el comprobante</a>
   </div>
  </div>
- <img src="./assets/landing/reserva-revision.webp" width={642} height={446} alt="Ficha de revisión con la foto de Mateo, el horario y los datos del servicio" loading="lazy" decoding="async"/>
+ <VisitPreview/>
  </section>}</>}

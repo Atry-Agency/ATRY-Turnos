@@ -2,3 +2,8 @@
 @media(max-width:900px){.finance-story{gap:32px;grid-template-columns:1fr;padding-block:64px}.finance-story-copy>p:not(.eyebrow){max-width:60ch}.finance-story-footnote{flex-direction:column;gap:12px}.finance-story-preview figcaption{padding:16px}.finance-story-preview .button{justify-content:center}.finance-story-copy h2{font-size:clamp(32px,6vw,48px)}}
 
 @media(max-width:560px){.finance-story-preview figcaption{flex-direction:column;align-items:stretch;gap:12px}.finance-story-preview figcaption>span{text-align:center}.finance-story-preview .button{width:100%}}
+
+.finance-story-links{display:grid;justify-items:start;gap:4px}
+.finance-story-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+.finance-story-links .text-link{color:var(--purple);margin:0}
+.finance-story-links a:last-child{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:4px}

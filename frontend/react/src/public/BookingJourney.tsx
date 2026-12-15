@@ -48,7 +48,7 @@ export function BookingHandoff({title,detail,portrait,action,business,animate=fa
      <span className="booking-scene-transition-title"><span>{title}</span></span>
     </div>
     <span className="booking-scene-transition-brand">
-     <img src={logo||'./assets/brand/atry.png'} alt="" width={28} height={28} onError={event=>{
+     <img data-business-logo={Boolean(logo)||undefined} src={logo||'./assets/brand/atry.png'} alt="" width={28} height={28} onError={event=>{
       if(event.currentTarget.getAttribute('src')!=='./assets/brand/atry.png')event.currentTarget.src='./assets/brand/atry.png';
      }}/>
      <span>{business.name}</span>

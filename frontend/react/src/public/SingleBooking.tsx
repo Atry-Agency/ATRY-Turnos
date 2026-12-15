@@ -35,6 +35,10 @@ export function SingleBooking({catalog:p,port,control,onReceipt}:{catalog:Public
  const assignedProfessional=p.staff.find(person=>person.id===chosen?.staff_id);
  function confirmExample(){
   if(!simulateConfirmation||!chosen||!selectedService)return;
+  if(window.parent!==window)window.parent.postMessage({
+   type:'atry-showcase-confirmed',person:p.staff.findIndex(person=>person.id===chosen.staff_id),
+   service:selectedService.name,start:chosen.start,duration:selectedService.duration_min,
+  },location.origin);
   onReceipt({
    ...receiptLocation(b),status:'confirmed',business_name:b.name,business_id:b.id,staff_id:chosen.staff_id,
    service_name:selectedService.name,staff_name:assignedProfessional?.name,starts_at:chosen.start,

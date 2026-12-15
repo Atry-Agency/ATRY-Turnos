@@ -1,0 +1,86 @@
+.booking-scene{container:booking-scene / inline-size}
+.booking-professionals{display:grid;gap:10px}
+.booking-professional{
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;
+ gap:12px;
+ min-width:0;
+ min-height:76px;
+ padding:12px;
+ text-align:left;
+ border:1px solid color-mix(in srgb,var(--line) 70%,var(--surface));
+ border-radius:var(--radius-control);
+ background:var(--surface);
+ color:var(--ink);
+ cursor:pointer;
+}
+.booking-professional>.staff-avatar,.booking-professional>.booking-any-avatar{
+ display:grid;
+ place-items:center;
+ width:48px;
+ height:48px;
+ margin:0;
+ border-radius:50%;
+ background:var(--panel-soft);
+ color:var(--panel-action);
+}
+.booking-professional>.staff-avatar>span{font:600 18px/1 var(--font-data,system-ui)}
+.booking-professional-copy{display:grid;gap:4px;min-width:0}
+.booking-professional-copy strong{
+ font-size:1rem;
+ line-height:1.35;
+ overflow-wrap:break-word;
+}
+.booking-professional-copy small{
+ font:400 .8125rem/1.45 var(--font-data,system-ui);
+ color:var(--muted);
+ overflow-wrap:break-word;
+}
+.booking-professional>.i{width:18px;height:18px;color:var(--panel-action);visibility:hidden}
+.booking-professional[aria-pressed=true]>.i{visibility:visible}
+.booking-any-avatar .i{width:18px;height:18px}
+.booking-professional.booking-professional-any{
+ grid-column:1/-1;
+ min-height:64px;
+ margin-top:4px;
+ border-color:transparent;
+ background:transparent;
+}
+.booking-professional-any>.booking-any-avatar{width:36px;height:36px}
+.booking-professional[aria-pressed=true]:not(.booking-professional-any){background:var(--panel-soft);border-color:var(--panel-action)}
+.booking-professional:disabled{cursor:not-allowed}
+@container booking-scene (min-width: 28rem){
+ .booking-professionals{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .booking-professional:not(.booking-professional-any){
+  position:relative;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  justify-items:center;
+  align-items:start;
+  min-height:138px;
+  padding:20px 12px 16px;
+  text-align:center;
+ }
+ .booking-professional>.staff-avatar{width:68px;height:68px}
+ .booking-professional:not(.booking-professional-any)>.i{position:absolute;inset-block-start:10px;inset-inline-end:10px}
+}
+
+:is(.booking-professional,.booking-handoff-portrait,.booking-option-professionals,.booking-editorial-summary) .staff-photo-avatar:has(>img){
+ outline:1px solid color-mix(in srgb,var(--panel-action) 58%,var(--surface));
+ outline-offset:2px;
+}
+.booking-review-hero{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;
+ padding:clamp(16px,4vw,24px);border-radius:var(--radius-control);
+ background:var(--panel-soft);color:var(--ink);
+}
+.booking-review-hero>div{display:grid;gap:4px;min-width:0}
+.booking-review-hero time{font:700 clamp(2rem,6vw,3rem)/1.1 var(--font-data,system-ui);font-variant-numeric:tabular-nums}
+.booking-review-hero span{font-size:.875rem}
+.booking-review-hero .booking-review-person{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.booking-review-person .staff-avatar{width:48px;height:48px;flex:0 0 48px;margin:0}
+.booking-review-service{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0}
+.booking-review-service dt{font-weight:650}
+.booking-review-service dd{margin:4px 0 0;color:var(--muted)}
+.booking-review-service>div+div dd{color:var(--ink);font-weight:650}

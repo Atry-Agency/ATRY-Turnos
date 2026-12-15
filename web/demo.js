@@ -116,7 +116,7 @@ else{let showcaseSeeded=false;function ThemeForPreview(){return root.ATRY_THEME_
   Object.assign(instance.business,{
    name:'Estudio Aurora',
    multi_service_enabled:combined?1:0,
-   description:combined?'Coordiná varios servicios en una visita de ejemplo.':'Recorré una reserva de ejemplo, desde el profesional hasta la revisión.',
+   description:combined?'Coordiná varios servicios en una visita de ejemplo.':query.get('showcase')==='1'&&root.parent!==root?'Elegí tu turno y simulá la confirmación sin ingresar datos personales.':'Recorré una reserva de ejemplo, desde el profesional hasta la revisión.',
   });
   const profiles=[
    {name:'Mateo',image:'mateo'},

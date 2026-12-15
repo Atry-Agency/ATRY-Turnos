@@ -114,3 +114,7 @@
  100%{transform:scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.iatry-greeting-waves{display:none}}
+
+.iatry-cinema-guided .iatry-sample-questions{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}
+.iatry-cinema-guided .iatry-sample-questions button{font:500 13px/1.35 system-ui;color:#344268;background:white;border:1px solid #d9def2;border-radius:14px;padding:8px 12px;min-height:44px;text-align:start}
+.iatry-cinema-guided .iatry-sample-questions button[aria-pressed=true]{background:#4754e6;border-color:#4754e6;color:#fff}
