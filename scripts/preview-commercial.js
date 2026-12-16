@@ -14,7 +14,7 @@ function captureDemo(){let source=fs.readFileSync(path.join(root,'demo.js'),'utf
  .replace('completed_revenue:0',"completed_revenue:all.filter(b=>b.status==='completed').reduce((sum,b)=>sum+b.price_uyu,0)")
  .replace('return {request,number:n,business:biz,data,entitlements};',"for(const c of data.customers)c.visits=data.bookings.filter(b=>b.customer_id===c.id).length;return {request,number:n,business:biz,data,entitlements};")
  .replaceAll('Cliente fijo de ejemplo','Natalia Santos').replaceAll('Cliente en espera','Emilia Torres').replaceAll('Sillón de ejemplo','Sillón de peluquería')
- .replace('price_uyu:0,deposit_percent:0','price_uyu:[650,950,800][i],deposit_percent:0')
+ .replace('duration_min:[30,60,45][i],price_uyu:0','duration_min:[30,60,45][i],price_uyu:[650,950,800][i]')
  .replace('duration_min:duration,price_uyu:0','duration_min:duration,price_uyu:[400,550,750][i]')
  .replace("status:i<0?j%4===0?'cancelled':'completed':'confirmed',price_uyu:0","status:i<0?j%4===0?'cancelled':'completed':'confirmed',price_uyu:v.price_uyu");
  return source;
