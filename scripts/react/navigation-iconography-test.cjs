@@ -9,13 +9,13 @@ try{
  const links=[...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map(x=>x[1].replaceAll('&amp;','&'));
  const baseline=JSON.parse(fs.readFileSync(path.join(root,'scripts/react/fixtures/landing-navigation-before-icons.json'),'utf8'));
  // The approved Finance story replaces the duplicate people section and adds its own anchor.
- assert.ok(links.includes('./?demo=1&plan=2&country=UY#/app/inicio'),'Interactive gallery replaces panel image link');
+ assert.ok(html.includes('demo=1&amp;plan=2&amp;country=UY&amp;showcase=1&amp;gallery=panel#/app/inicio'),'Scoped gallery replaces panel image link');
  assert.match(html, /<iframe[^>]*showcase=1[^>]*#\/app\/inicio/);
  const consolidated=new Set(['./assets/landing/panel.webp','./?demo=1&plan=2#/app/clientes','./?demo=1&plan=2#/app/equipo','./?demo=1&plan=2#/reservar/demo-negocioplan2']);
  for(const href of new Set(baseline.filter(href=>!consolidated.has(href))))assert.ok(links.includes(href),'Existing destination: '+href);
  globalThis.location.hash='#pantallas-de-reservas';
  const bookingHTML=require(path.join(temp,'landing.cjs')).render();
- assert.ok(bookingHTML.includes('demo=1&amp;plan=2&amp;country=UY&amp;source=reserva&amp;showcase=1#/reservar/demo-negocioplan2'));
+ assert.ok(bookingHTML.includes('demo=1&amp;plan=2&amp;country=UY&amp;source=reserva&amp;showcase=1&amp;gallery=reservas#/reservar/demo-negocioplan2'));
  assert.ok(bookingHTML.includes('demo=1&amp;plan=2&amp;source=visita#/reservar/demo-negocioplan2'));
  assert.ok(links.includes('#finanzas'),'Finance discovery anchor');
  assert.ok(links.every(href=>href&&!/^javascript:/i.test(href)),'Only meaningful destinations');

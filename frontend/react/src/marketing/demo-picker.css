@@ -1,0 +1,94 @@
+#demo {
+  background: radial-gradient(ellipse at 83% 45%, #363a89 0%, transparent 57%), #11142a;
+  padding-block: clamp(36px, 6vw, 88px);
+  isolation: isolate;
+}
+#demo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  opacity: .5;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 76% 50%, transparent 35%, #aaaaef1a 35.1%, transparent 35.3%, transparent 39%, #aaaaef26 39.1%, transparent 39.3%, transparent 43%, #aaaaef21 43.1%, transparent 43.3%);
+}
+#demo .picker-layout {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px 6%;
+}
+.picker-intro .eyebrow { color: #b8baff; margin: 0 0 16px; text-transform: uppercase }
+.picker-intro h2 { font: 700 clamp(30px,3.6vw,48px)/1.1 var(--wide); letter-spacing: -.05em; margin: 0 }
+.picker-intro em { color: #aaaaff; font-style: normal }
+.picker-intro h2+p { color: #d3d6ef; font-size: 18px; text-wrap: balance; line-height: 1.45; margin: 22px 0 30px }
+.picker-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px }
+.picker-options button {
+  display: grid; justify-items: center; gap: 8px; color: #e2e4ff;
+  border: 1px solid #ffffff30; border-radius: 14px; background: #ffffff06;
+  padding: 16px 0; font: 600 16px/1.2 Atry,sans-serif; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+#demo svg { width: 21px; height: 21px; flex: none }
+.picker-options button:hover { background: #ffffff14; border-color: #ffffff90 }
+.picker-options button[aria-pressed=true] { color: white; background: var(--purple); border-color: #989fff }
+.picker-options button:focus-visible { outline: 2px solid white; outline-offset: 3px }
+.picker-preview {
+  padding: clamp(24px,3vw,40px);
+  background: #fff; border-radius: 24px; color: var(--ink);
+  box-shadow: 0 16px 56px #06062545;
+}
+.picker-plan { display:flex; justify-content:space-between; align-items:center; gap: 6px; padding-bottom: 20px; border-bottom: 1px solid var(--line) }
+.picker-plan strong, .picker-plan small { display:block; line-height: 1.4 }
+.picker-plan strong { color: var(--purple); font-size: 18px }
+.picker-plan small { color: var(--muted); font-size: 14px }
+.picker-team { display: flex; align-items:center; flex: none }
+.picker-team > * { display: grid; place-items: center; width: 44px; height:44px; object-fit:cover; border: 2px solid white; border-radius: 50%; flex: none; max-width: none; aspect-ratio: 1; background:#ebedff; color: #3c44bb; font-weight: 600 }
+.picker-team > * + * { margin-left: -9px }
+.picker-team img:only-child { box-shadow: 0 0 0 1px #d7dbff }
+.picker-tip { display:flex; gap: 12px; align-items:flex-start; padding: 15px; margin: 20px 0; background: #f2f3ff; border-radius: 16px 16px 16px 4px; color:#353d62; line-height: 1.35 }
+.picker-tip .iatry-v3 { flex: none; display:flex }
+.picker-tip .iatry-v3 .iatry-liquid { position: relative; width: 36px; height: 36px; flex: none }
+.picker-tip .iatry-liquid .iatry-liquid-emblem {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 7px);
+  height: calc(100% - 7px);
+  object-fit: contain;
+}
+.picker-tip h3 { font: 600 15px/1.3 Atry,sans-serif; color: #3944bf; margin:0 0 3px }
+.picker-tip p { margin: 0; text-wrap: balance }
+.picker-preview ul { display:grid; gap: 12px; margin:0 0 26px; padding:0; list-style:none }
+.picker-preview li { display:flex; align-items:center; gap:10px; color:#454b64; line-height:1.35 }
+#demo li svg { padding: 3px; background: #eef0ff; color: var(--purple); border-radius:50%; stroke-width: 2.5 }
+#demo .button { width: 100%; gap: 12px }
+.picker-note { text-wrap: balance; grid-column: 1/-1; color: #bec3df; font-size: 13px; line-height: 1.5; margin:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .picker-content { animation: picker-in .28s ease-out }
+  @keyframes picker-in { from { opacity: .5; transform:translateY(5px) } }
+}
+@media(max-width: 850px) {
+  #demo .picker-layout { grid-template-columns: 1fr; max-width: 490px; gap: 16px }
+
+  .picker-intro h2 { font-size: clamp(26px,7.7vw,40px) }
+  .picker-intro .eyebrow { margin-bottom: 10px }
+  .picker-intro h2+p { font-size: 16px; margin: 14px 0 20px }
+  .picker-options button { font-size: 14px; gap: 6px; padding: 12px 0 }
+  .picker-preview { padding: 18px; border-radius: 18px }
+  .picker-plan { padding-bottom: 14px }
+  .picker-tip { margin: 14px 0; padding: 10px; gap: 9px; font-size: 14px }
+  .picker-preview ul { font-size: 15px; gap: 10px; margin-bottom: 20px }
+  .picker-team > * { width: 36px; height: 36px; font-size: 13px }
+  .picker-note { font-size: 12px }
+}
+@media(max-width: 370px) {
+  .picker-tip p { min-height: 3lh }
+
+  .picker-team > * + * { margin-left: -12px }
+  .picker-plan { gap: 3px }
+  .picker-team > * { width: 30px; height:30px }
+  .picker-plan small, .picker-tip, .picker-preview ul { font-size: 13px }
+  #demo .button { padding-inline: 8px; font-size: 13px }
+}

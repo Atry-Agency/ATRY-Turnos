@@ -1,6 +1,74 @@
-import {useState} from 'react';
-const demos=[{name:'Individual',heading:'Trabajo por mi cuenta',capacity:'Individual · 1 profesional',title:['Tu oficio.','Tu propia agenda.'],description:'Probá un espacio para trabajar por tu cuenta. Sin controles de equipo que no necesitás.',tasks:['Creá un turno de prueba.','Organizá tus horarios y servicios.','Conocé la ficha y el historial de un cliente.']},{name:'Negocio',heading:'Somos un equipo',capacity:'Negocio · hasta 4 profesionales',title:['Tu equipo.','Una misma agenda.'],description:'Recorré un negocio con tres profesionales. Filtrá sus agendas, editá un servicio y mirá cómo se organiza una visita.',tasks:['Creá un turno de prueba.','Explorá la lista de espera y los turnos fijos.','Abrí el enlace de reservas de tu negocio.']},{name:'Pro',heading:'Necesito más herramientas',capacity:'Pro · hasta 10 profesionales',title:['Más herramientas.','Más perspectiva.'],description:'Explorá una operación con cinco profesionales y herramientas para necesidades más amplias.',tasks:['Explorá recursos compartidos.','Conocé las estadísticas y oportunidades de agenda.','Probá las opciones avanzadas de apariencia.']}];
-export function DemoPicker({country='UY'}:{country?:'UY'|'PA'}){const [selected,setSelected]=useState(1),d=demos[selected];return <RevealPicker selected={selected} onChange={setSelected}><div className="demo-detail" aria-live="polite"><div><span className="demo-tag" data-demo-tag>DEMO / {d.name.toLocaleUpperCase('es')}</span><h3 data-demo-title>{d.title[0]}<br/>{d.title[1]}</h3><p data-demo-description>{d.description}</p><ul data-demo-tasks>{d.tasks.map(task=><li key={task}>{task}</li>)}</ul></div><a className="button light" data-demo-link aria-label={'Probar '+d.name+' sin cuenta'} href={'./?demo=1&plan='+(selected+1)+(country==='PA'?'&country=PA':'')+'#/app/inicio'}>Probar sin cuenta </a></div></RevealPicker>}
+import {LiquidAvatar} from '../iatry/v3/LiquidAvatar';
+import {useEffect,useState} from 'react';
+import {LibraryIcon} from '../ui/LibraryIcon';
 import {Reveal} from './Reveal';
-import type {ReactNode} from 'react';
-function RevealPicker({selected,onChange,children}:{selected:number;onChange:(value:number)=>void;children:ReactNode}){return <Reveal as="div" className="demo-picker reveal"><div className="demo-choices" role="group" aria-label="Elegir demostración">{demos.map((demo,i)=><button key={demo.name} data-demo-plan={i+1} aria-pressed={selected===i} onClick={()=>onChange(i)}><span>{'0'+(i+1)}</span><strong>{demo.heading}</strong><small>{demo.capacity}</small></button>)}</div>{children}</Reveal>}
+import './demo-picker.css';
+
+const demos = [
+  {
+    name:'Individual', icon:'user-round', size:1, capacity:'1 profesional',
+    tip:'Creá un turno y revisá cómo queda en tu agenda.',
+    tasks:['Ajustá horarios y servicios.', 'Revisá el historial de visitas.']
+  },
+  {
+    name:'Negocio', icon:'users-round', size:3, capacity:'Hasta 4 profesionales',
+    tip:'Filtrá la agenda por profesional y buscá un horario libre.',
+    tasks:['Programá un turno fijo.', 'Probá la lista de espera.']
+  },
+  {
+    name:'Pro', icon:'sparkles', size:5, capacity:'Hasta 10 profesionales',
+    tip:'Compará la actividad del equipo y buscá horarios libres.',
+    tasks:['Asigná recursos compartidos.', 'Personalizá tu página.']
+  }
+];
+const portraits = ['lucia','mateo','empleado-2'];
+
+export function DemoPicker({country='UY'}:{country?:'UY'|'PA'}){
+  const [selected,setSelected] = useState(1);
+  const d = demos[selected];
+  useEffect(()=>{
+    if(location.hash!=='#demo') return;
+    const frame = requestAnimationFrame(()=>{
+      if(location.hash==='#demo') document.getElementById('demo')?.scrollIntoView({behavior:'instant'});
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[]);
+  return <section className="demo-section" id="demo" aria-labelledby="picker-title">
+    <Reveal as="div" className="wrap picker-layout reveal">
+      <div className="picker-intro">
+        <p className="eyebrow">Demo interactiva</p>
+        <h2 id="picker-title">No nos creas.<br/><em>Probalo.</em></h2>
+        <p>Elegí un plan y explorá el panel a tu ritmo, sin registrarte.</p>
+        <div className="picker-options" role="group" aria-label="Elegir demostración">
+          {demos.map((demo,i)=><button key={demo.name} type="button" data-demo-plan={i+1}
+            aria-pressed={selected===i} onClick={()=>setSelected(i)}>
+            <LibraryIcon name={demo.icon}/>{demo.name}
+          </button>)}
+        </div>
+      </div>
+      <div className="picker-preview">
+        <div aria-live="polite" aria-atomic="true">
+          <div key={d.name} className="picker-content">
+            <div className="picker-plan">
+              <div><strong data-demo-tag>Plan {d.name}</strong><small>{d.capacity}</small></div>
+              <div className="picker-team" aria-hidden="true">
+                {portraits.slice(0,d.size).map(name=><img key={name} alt="" width="44" height="44" src={'./assets/landing/demo-professionals/'+name+'.jpg'}/>)}
+                {d.size>portraits.length && <span>+{d.size-portraits.length}</span>}
+              </div>
+            </div>
+            <div className="picker-tip">
+              <span className="iatry-v3"><LiquidAvatar/></span>
+              <div><h3 data-demo-title>IAtry te sugiere</h3><p>{d.tip}</p></div>
+            </div>
+            <ul data-demo-tasks>{d.tasks.map(task=><li key={task}><LibraryIcon name="check"/>{task}</li>)}</ul>
+          </div>
+        </div>
+        <a className="button trial-link" data-demo-link aria-label={'Probar '+d.name+' sin cuenta'}
+          href={'./?demo=1&plan='+(selected+1)+(country==='PA'?'&country=PA':'')+'#/app/inicio'}>
+          Probar {d.name} sin cuenta <LibraryIcon name="arrow-right"/>
+        </a>
+      </div>
+      <p className="picker-note">Demo con datos ficticios, sin reservas reales, mensajes ni cargos. Los cambios se borran al recargar.</p>
+    </Reveal>
+  </section>
+}

@@ -82,3 +82,21 @@
  .experience .screen-tabs button{flex-direction:column;gap:4px}
  .experience .screen-tabs button span{font-size:clamp(11px,3vw,13px)}
 }
+.gallery-viewport{position:relative;overflow:hidden;aspect-ratio:1220/780}
+.gallery-desktop{position:absolute;inset:0;transform-origin:top left}
+.gallery-desktop .product-demo-frame{height:100%}
+.product-view[data-expanded=true] .gallery-viewport{aspect-ratio:auto}
+.product-view[data-expanded=true] .gallery-desktop{position:relative}
+.product-view[data-expanded=true] .product-demo-frame{height:76svh}
+.gallery-expand{background:none;border:0;min-height:44px;padding:0 3px;color:var(--purple);font-size:13px;font-weight:600;cursor:pointer}
+.screen-caption>div{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:12px}
+.screen-caption a[data-screen-full]{display:inline-flex;align-items:center;min-height:44px;gap:5px;color:var(--purple);font-size:14px;font-weight:600}
+.screen-caption a[data-screen-full] svg{width:16px;height:16px}
+.product-view:has(.gallery-finance) .gallery-viewport{aspect-ratio:1220/420}
+.product-view[data-expanded=true]:has(.gallery-finance) .gallery-viewport{aspect-ratio:auto}
+.gallery-desktop .gallery-finance{padding:38px}
+@media(max-width:700px){
+ .screen-caption>div{margin-top:10px}
+ .gallery-desktop .gallery-finance{padding:18px}
+ .product-view[data-expanded=false] .gallery-finance{padding:38px}
+}

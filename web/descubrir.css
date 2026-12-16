@@ -145,3 +145,24 @@ html.ios-standalone{--landing-app-clearance:24px}
 
 .hero-panel-miniature{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--paper)}
 .hero-panel-miniature iframe{position:absolute;inset:0;border:0;transform-origin:top left;pointer-events:none;max-width:none}
+@media(max-width:800px){
+ .nav nav{display:flex;font-size:13px;font-weight:600}
+ .nav nav a:not([href="#planes"]){display:none}
+ .nav nav a[href="#planes"]{display:flex;align-items:center;min-height:44px;padding:0 4px}
+}
+@media(max-width:420px){
+ .nav .brand{gap:5px}
+ .nav .brand>span{font-size:10px}
+ .nav .brand img{width:24px;height:24px}
+ .nav nav{font-size:12px}
+}
+@media(max-width:365px){.nav .brand>span b,.nav .brand small{display:none}}
+.button.trial-link{position:relative;isolation:isolate;overflow:hidden;transition:box-shadow .25s,transform .25s,background-color .25s}
+.button.trial-link::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffffff40 48%,transparent 76%);transform:translateX(-110%)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .button.trial-link:hover{transform:translateY(-2px);box-shadow:0 7px 18px #3039bc30}
+ .button.trial-link:not(.outline):not(.light):hover{background:#3945d8;color:white}
+ .button.trial-link:is(.outline,.light):hover{color:#3540c6;background:#eef0ff}
+ .button.trial-link:hover::after{transform:translateX(110%);transition:transform .65s cubic-bezier(.22,.65,.32,1)}
+ .button.trial-link:active{transform:translateY(0);box-shadow:none}
+}

@@ -1,3 +1,4 @@
+import {galleryRoute} from '../app/gallery';
 import {region} from '../domain/region';
 import {recordMoney} from '../domain/format';
 import {ConfirmationExperience} from '../calendar/ConfirmationExperience';
@@ -16,6 +17,7 @@ export function PublicBrand(){return <a href="#/" className="logo" aria-label="A
 export function PublicHeader({port,back=false}:{port:AppPort;back?:boolean}){
  const inBookingDemo=port.demo()&&Boolean(window.ATRY_DEMO?.showcase);
  const landing=port.demo()?'./descubrir.html#reserva-en-vivo':'./descubrir.html';
+ if(galleryRoute())return null;
  return <header className="public-nav"><PublicBrand/>{back&&(inBookingDemo
   ?<button type="button" className="public-return small muted" onClick={()=>parent.postMessage({type:'atry-booking-showcase-close'},location.origin)}><Icon name="back" port={port}/> Volver a Atry</button>
   :<a href={landing} className="public-return small muted"><Icon name="back" port={port}/> Volver a Atry</a>)}</header>;

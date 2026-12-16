@@ -148,3 +148,6 @@
 @media(max-width:380px){
  :root[data-showcase=true] .dashboard-metrics.grid4{grid-template-columns:minmax(0,1fr)}
 }
+.gallery-workspace{min-width:0;min-height:100svh}
+.gallery-workspace .main-content{margin:0;padding:clamp(14px,3vw,28px)}
+.gallery-workspace a[href^="#/app/"]{display:none}

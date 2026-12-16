@@ -73,3 +73,22 @@
  .closeout-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:end}
  .closeout-view-options[open]{grid-column:1/-1}
 }
+/* Keep WebKit's intrinsic date width inside its grid track, including the expanded toolbar. */
+.finance-closeout .closeout-step{grid-template-columns:minmax(0,1fr)}
+.finance-closeout .closeout-day .field{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.finance-closeout .closeout-day input[type=date]{
+ -webkit-appearance:none;appearance:none;min-inline-size:0;inline-size:100%;max-inline-size:100%;
+ min-height:48px;margin:0;padding:8px 12px;text-align:center
+}
+.finance-closeout .closeout-day input::-webkit-date-and-time-value{margin:0;text-align:center;min-width:0}
+.finance-closeout .closeout-footer strong{letter-spacing:-.01em;word-spacing:.12em}
+@media(max-width:600px){
+ .finance-closeout .closeout-day{display:block;width:100%;min-width:0}
+ .finance-closeout .closeout-toolbar{gap:10px}
+ .finance-closeout .closeout-toolbar:has(details[open]){grid-template-columns:minmax(0,1fr)}
+ .finance-closeout .closeout-view-options:not([open])>summary{height:48px}
+ .finance-closeout .closeout-view-options>summary::after{display:none}
+ .finance-closeout .closeout-step{gap:12px;padding-top:0}
+ .finance-closeout .closeout-footer strong{font-size:clamp(18px,5.5vw,22px)}
+ .finance-closeout .closeout-footer{margin-top:4px}
+}
