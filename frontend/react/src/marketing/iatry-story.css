@@ -79,14 +79,35 @@
 }
 
 .iatry-story:not([data-preview]) .iatry-cinema-scroll{overscroll-behavior-y:contain}
-.iatry-cinema-bottom>.iatry-cinema-continue,
 .iatry-cinema-bottom .iatry-cinema-continue{
- border:0;background:none;color:#b9c3e2;font:inherit;cursor:pointer;min-height:44px;
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:44px;padding:0 6px;border:0;background:none;cursor:pointer;
+ font:600 14px/1.2 Atry,sans-serif;white-space:nowrap;color:#e0e4ff;
+}
+.iatry-cinema-continue>span{
+ display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+ color:#c8c1ff;background:#a69aff1a;border:1px solid #b3a4ff52;
+}
+.iatry-cinema-continue svg{width:16px;height:16px;transform:rotate(90deg)}
+.iatry-cinema-continue:is(:hover,:focus-visible)>span{color:white;background:#6359dc;border-color:#aba3ff}
+.iatry-cinema-continue:focus-visible{outline:2px solid #b3a4ff;outline-offset:2px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){
+ .iatry-story:not([data-motion-off]) .iatry-cinema-continue svg{animation:iatry-point-down 2.6s ease-in-out infinite}
+ .iatry-cinema-continue>span{transition:background .2s,color .2s}
+}
+@keyframes iatry-point-down{
+ 0%,32%,100%{transform:translateY(0) rotate(90deg)}
+ 14%{transform:translateY(3px) rotate(90deg)}
+ 23%{transform:translateY(-1px) rotate(90deg)}
+}
+@media(min-width:701px) and (max-width:900px){
+ .iatry-cinema-bottom nav button{font-size:0;gap:0;padding:12px 5px}
+ .iatry-cinema-bottom nav button span{width:7px;height:7px}
 }
 @media(max-width:700px){
  .iatry-cinema-bottom{flex-wrap:wrap;gap:0}
  .iatry-cinema-bottom>span:has(.iatry-cinema-continue){display:block;width:100%;text-align:center}
- .iatry-cinema-bottom .iatry-cinema-continue{margin-block:-4px 0}
+ .iatry-cinema-bottom .iatry-cinema-continue{margin-block:0}
 }
 
 /* A brief pulse from the orb introduces IAtry. */

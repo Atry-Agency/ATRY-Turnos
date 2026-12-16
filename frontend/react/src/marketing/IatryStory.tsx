@@ -1,3 +1,4 @@
+import {LibraryIcon} from '../ui/LibraryIcon';
 import {ChatBubble} from '../iatry/shared/ChatBubble';
 import {OperationPreview,ConfirmationReply,AgendaInterval} from '../iatry/shared/OperationCard';
 import {useEffect,useRef,useState} from 'react';
@@ -80,7 +81,7 @@ export function IatryStory({country='UY'}:{country?:'UY'|'PA'}){
  <small>Datos ficticios. Las estadísticas están disponibles desde Negocio.</small></>:<><ChatBubble speaker="user"><p>{demos[choice].request}</p></ChatBubble><h3 key={'step-'+step}>{step===0?'Lo que entendí':step===1?'Revisá la propuesta':choice===2?'Revisión preparada':'Simulación completada'}</h3>{step===2?<SuccessReply kind={choice}/>:<ChatBubble key={'reply-'+step}><p>{step===0?demos[choice].reply:demos[choice].detail}</p></ChatBubble>}{step>0&&<DemoIllustration price={price} kind={choice} confirmed={step===2}/>}{step<2&&<button type="button" className="btn" onClick={()=>setStep(x=>x+1)}>{step===0?'Ver propuesta':choice===2?'Terminar revisión':'Confirmar simulación'}</button>}<small>Los cambios de este ejemplo no se guardan.</small></>)}</div></div>}
  {!following&&<button type="button" className="iatry-chat-latest" onClick={()=>{follow.current=true;setFollowing(true);autoScrollUntil.current=performance.now()+700;chatBody.current?.scrollTo({top:chatBody.current.scrollHeight,behavior:reduced||paused?'instant':'smooth'})}}>Ver últimos mensajes ↓</button>}</div>}
  </div>
- <footer className="iatry-cinema-bottom"><nav aria-label="Capítulos de IAtry">{chapters.map((c,i)=><button key={c} type="button" aria-label={c} aria-current={chapter===i?'step':undefined} onClick={()=>go(i)}><span/>{c}</button>)}</nav>{previewChapter===null&&<span><button type="button" className="iatry-cinema-continue" onClick={continuePage}>Seguir por la página ↓</button></span>}</footer>
+ <footer className="iatry-cinema-bottom"><nav aria-label="Capítulos de IAtry">{chapters.map((c,i)=><button key={c} type="button" aria-label={c} aria-current={chapter===i?'step':undefined} onClick={()=>go(i)}><span/>{c}</button>)}</nav>{previewChapter===null&&<span><button type="button" className="iatry-cinema-continue" onClick={continuePage}>Seguir explorando<span aria-hidden="true"><LibraryIcon name="arrow-right"/></span></button></span>}</footer>
  </div>
  <div className="iatry-cinema-availability" tabIndex={-1}><strong>De tu agenda al cierre del día.</strong><ul className="iatry-value-cases">
  <li><button type="button" onClick={()=>go(2)}>Organizá tu agenda</button><p>Pedile «Mañana descanso de 13 a 14». Mirá cómo queda entre tus turnos antes de confirmar.</p></li>

@@ -84,7 +84,7 @@
   .picker-note { font-size: 12px }
 }
 @media(max-width: 370px) {
-  .picker-tip p { min-height: 3lh }
+  .picker-tip p { min-height: 4lh }
 
   .picker-team > * + * { margin-left: -12px }
   .picker-plan { gap: 3px }

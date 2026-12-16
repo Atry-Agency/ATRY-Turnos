@@ -7,17 +7,17 @@ import './demo-picker.css';
 const demos = [
   {
     name:'Individual', icon:'user-round', size:1, capacity:'1 profesional',
-    tip:'Creá un turno y revisá cómo queda en tu agenda.',
+    tip:'¿Armamos tu día de mañana? Te sugiero empezar por tu primer turno.',
     tasks:['Ajustá horarios y servicios.', 'Revisá el historial de visitas.']
   },
   {
     name:'Negocio', icon:'users-round', size:3, capacity:'Hasta 4 profesionales',
-    tip:'Filtrá la agenda por profesional y buscá un horario libre.',
+    tip:'¿Te piden un turno para hoy? Miremos juntos quién de tu equipo tiene lugar.',
     tasks:['Programá un turno fijo.', 'Probá la lista de espera.']
   },
   {
     name:'Pro', icon:'sparkles', size:5, capacity:'Hasta 10 profesionales',
-    tip:'Compará la actividad del equipo y buscá horarios libres.',
+    tip:'¿Querés sumar una visita más? Busquemos un hueco en tu agenda de esta semana.',
     tasks:['Asigná recursos compartidos.', 'Personalizá tu página.']
   }
 ];
@@ -58,7 +58,7 @@ export function DemoPicker({country='UY'}:{country?:'UY'|'PA'}){
             </div>
             <div className="picker-tip">
               <span className="iatry-v3"><LiquidAvatar/></span>
-              <div><h3 data-demo-title>IAtry te sugiere</h3><p>{d.tip}</p></div>
+              <div><h3 data-demo-title>IAtry</h3><p>{d.tip}</p></div>
             </div>
             <ul data-demo-tasks>{d.tasks.map(task=><li key={task}><LibraryIcon name="check"/>{task}</li>)}</ul>
           </div>
